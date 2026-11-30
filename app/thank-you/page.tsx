@@ -14,7 +14,7 @@ export default function ThankYou() {
           Your demo is booked
         </h1>
         <p className="text-gray-600 text-lg leading-relaxed mb-8">
-          We&apos;ve confirmed your booking and sent a calendar invite to your email. We look forward to speaking with you.
+          We&apos;ve confirmed your booking. We look forward to speaking with you.
         </p>
 
         <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-left mb-8">

@@ -10,7 +10,7 @@ const clubFeatures = [
   'GDPR & ICO-ready reporting',
   'Role-based access control',
   'Unlimited staff users',
-  'UK data storage',
+  'UK and EU data storage',
   'Email & phone support',
 ]
 
@@ -55,7 +55,7 @@ export default function Pricing() {
             </div>
             <p className="text-gray-500 text-sm mb-8">For a single club managing its own junior members.</p>
 
-            <Link href="/signup"
+            <Link href="/signup?type=golf_club"
               className="block w-full py-4 rounded-xl font-black text-base text-center border-2 transition-all hover:bg-gray-50 mb-8"
               style={{ borderColor: '#155230', color: '#155230' }}>
               Get started →

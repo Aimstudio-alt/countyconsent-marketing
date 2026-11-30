@@ -63,7 +63,7 @@ export default function Problem() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 mb-10">
+        <div className="grid md:grid-cols-3 gap-6">
           {risks.map((r) => (
             <div key={r.headline} className="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col gap-5">
               {r.icon}
@@ -76,30 +76,6 @@ export default function Problem() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Pull quote / callout */}
-        <div className="rounded-2xl p-8 md:p-10 relative overflow-hidden" style={{background:'linear-gradient(135deg,#0a2818,#155230)'}}>
-          <div className="absolute top-0 right-0 w-64 h-64 rounded-full opacity-10" style={{background:'radial-gradient(circle,#c9921c,transparent)',transform:'translate(30%,-30%)'}} />
-          <div className="relative flex flex-col md:flex-row items-start md:items-center gap-6">
-            <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{background:'rgba(255,255,255,0.1)'}}>
-              <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-              </svg>
-            </div>
-            <div>
-              <p className="text-white font-bold text-lg md:text-xl leading-snug mb-1">
-                SafeGolf accreditation is now mandatory for all England Golf affiliated counties.
-              </p>
-              <p className="text-green-200 text-base">
-                Digital, auditable consent management is no longer optional — it&apos;s a requirement.
-              </p>
-            </div>
-            <a href="#demo" className="flex-shrink-0 inline-flex items-center px-5 py-3 rounded-xl font-semibold text-sm transition-all hover:opacity-90"
-              style={{background:'#c9921c',color:'white'}}>
-              Learn more
-            </a>
-          </div>
         </div>
       </div>
     </section>

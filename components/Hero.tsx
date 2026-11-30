@@ -35,7 +35,7 @@ export default function Hero() {
             </p>
 
             <p className="text-lg leading-relaxed mb-10" style={{color:'#374151'}}>
-              CountyConsent is the only GDPR-compliant digital consent system built specifically for golf clubs and county unions — so your staff have the right information, at the right time, every time.
+              CountyConsent is a GDPR-compliant digital consent system built specifically for golf clubs and county unions, so your staff have the right information, at the right time, every time.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 mb-12">
@@ -64,7 +64,7 @@ export default function Hero() {
               {[
                 { icon: '✓', label: 'No setup fee' },
                 { icon: '✓', label: 'Cancel anytime' },
-                { icon: '✓', label: 'UK data storage' },
+                { icon: '✓', label: 'UK and EU data storage' },
               ].map(({ icon, label }) => (
                 <div key={label} className="flex items-center gap-2 text-sm font-medium" style={{color:'#4b5563'}}>
                   <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"

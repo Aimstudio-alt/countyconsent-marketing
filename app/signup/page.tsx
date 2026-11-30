@@ -2,6 +2,7 @@
 
 import { useState, Suspense } from 'react'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { MONTHLY_PRICE } from '@/lib/pricing'
 
 const GOVERNING_BODIES = [
@@ -18,7 +19,12 @@ function SignupForm() {
   // account type at checkout (server-side), not by a plan query param.
   const plan = 'monthly' as const
 
-  const [accountType, setAccountType] = useState<AccountType>('county_union')
+  // ?type=golf_club (from the Golf Club pricing card) preselects Golf Club;
+  // anything else keeps the County Union default.
+  const searchParams = useSearchParams()
+  const [accountType, setAccountType] = useState<AccountType>(
+    searchParams.get('type') === 'golf_club' ? 'golf_club' : 'county_union',
+  )
 
   const [form, setForm] = useState({
     organisationName: '',
@@ -100,14 +106,7 @@ function SignupForm() {
       <header className="bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center">
           <Link href="/" className="flex items-center gap-2.5">
-            <div
-              className="w-8 h-8 rounded-xl flex items-center justify-center"
-              style={{ background: 'linear-gradient(135deg,#155230,#228450)' }}
-            >
-              <svg style={{ width: '16px', height: '16px' }} fill="none" stroke="white" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </div>
+            <img src="/logo.png" alt="CountyConsent" width={32} height={32} className="w-8 h-8 rounded-xl flex-shrink-0" />
             <span className="font-bold text-gray-900 text-base">CountyConsent</span>
           </Link>
         </div>
@@ -231,8 +230,8 @@ function SignupForm() {
                 required
                 placeholder={
                   accountType === 'golf_club'
-                    ? 'e.g. Brancepeth Castle Golf Club'
-                    : 'e.g. Durham County Golf Union'
+                    ? 'e.g. Ashgrove Golf Club'
+                    : 'e.g. Westshire County Golf Union'
                 }
                 value={form.organisationName}
                 onChange={handleChange}
@@ -291,7 +290,7 @@ function SignupForm() {
                 type="email"
                 required
                 placeholder={
-                  accountType === 'golf_club' ? 'secretary@myclubgolf.org' : 'jane@durhamgolf.org'
+                  accountType === 'golf_club' ? 'secretary@myclubgolf.org' : 'jane@mycountyunion.org'
                 }
                 value={form.email}
                 onChange={handleChange}
@@ -398,7 +397,7 @@ function SignupForm() {
           <p className="text-center text-sm text-gray-500 mt-6">
             Already have an account?{' '}
             <a
-              href={process.env.NEXT_PUBLIC_APP_URL || 'https://countyconsent.uk'}
+              href="https://countyconsent.uk/login"
               className="font-semibold"
               style={{ color: '#155230' }}
             >
@@ -407,7 +406,7 @@ function SignupForm() {
           </p>
 
           <div className="mt-6 flex items-center justify-center gap-6">
-            {['UK GDPR compliant', 'UK data storage', 'Cancel anytime'].map(item => (
+            {['UK GDPR compliant', 'UK and EU data storage', 'Cancel anytime'].map(item => (
               <div key={item} className="flex items-center gap-1.5 text-xs text-gray-400">
                 <svg
                   className="w-3.5 h-3.5 flex-shrink-0"
