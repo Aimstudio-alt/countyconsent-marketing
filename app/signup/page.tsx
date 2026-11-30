@@ -55,8 +55,8 @@ function SignupForm() {
       setError('Passwords do not match.')
       return
     }
-    if (form.password.length < 8) {
-      setError('Password must be at least 8 characters.')
+    if (form.password.length < 10) {
+      setError('Password must be at least 10 characters.')
       return
     }
     setLoadingMethod(method)
@@ -328,8 +328,8 @@ function SignupForm() {
                   name="password"
                   type="password"
                   required
-                  minLength={8}
-                  placeholder="Min. 8 characters"
+                  minLength={10}
+                  placeholder="Min. 10 characters"
                   value={form.password}
                   onChange={handleChange}
                   className={inputClass}
@@ -345,7 +345,7 @@ function SignupForm() {
                   name="passwordConfirm"
                   type="password"
                   required
-                  minLength={8}
+                  minLength={10}
                   placeholder="Repeat password"
                   value={form.passwordConfirm}
                   onChange={handleChange}

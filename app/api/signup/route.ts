@@ -47,8 +47,8 @@ export async function POST(request: NextRequest) {
     if (!countyUnionName || !governingBody || !secretaryName || !email || !phone || !password) {
       return NextResponse.json({ error: 'All fields are required.' }, { status: 400 })
     }
-    if (password.length < 8) {
-      return NextResponse.json({ error: 'Password must be at least 8 characters.' }, { status: 400 })
+    if (password.length < 10) {
+      return NextResponse.json({ error: 'Password must be at least 10 characters.' }, { status: 400 })
     }
 
     // Annual billing has been retired — every signup is monthly. The price is
