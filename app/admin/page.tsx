@@ -532,11 +532,11 @@ export default function AdminPage() {
                 { label: 'Secretary full name', name: 'secretaryName', type: 'text', placeholder: 'e.g. Jane Smith' },
                 { label: 'Email address', name: 'email', type: 'email', placeholder: 'jane@mycountyunion.org' },
                 { label: 'Phone number', name: 'phone', type: 'tel', placeholder: '07700 900000' },
-                { label: 'Password', name: 'password', type: 'password', placeholder: 'Min. 8 characters' },
+                { label: 'Password', name: 'password', type: 'password', placeholder: 'Min. 10 characters' },
               ].map(({ label, name, type, placeholder }) => (
                 <div key={name}>
                   <label className="block text-sm font-semibold text-gray-700 mb-1.5">{label}</label>
-                  <input type={type} required placeholder={placeholder} minLength={name === 'password' ? 8 : undefined}
+                  <input type={type} required placeholder={placeholder} minLength={name === 'password' ? 10 : undefined}
                     value={createForm[name as keyof typeof createForm]}
                     onChange={e => setCreateForm(prev => ({ ...prev, [name]: e.target.value }))}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-700" />
