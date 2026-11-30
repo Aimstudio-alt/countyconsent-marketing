@@ -9,7 +9,7 @@ const features = [
       </svg>
     ),
     title: 'Secure digital consent forms',
-    description: 'Every parent gets a unique, tamper-proof link. No account needed — complete on any device in under 3 minutes.',
+    description: 'Every parent gets a unique, tamper-evident link. No account needed — complete on any device in under 3 minutes.',
     accent: '#edf7f2',
   },
   {
@@ -52,7 +52,7 @@ const features = [
       </svg>
     ),
     title: 'GDPR compliant',
-    description: 'UK data storage, ICO-ready reporting, and full special category data handling — built to the standard from day one.',
+    description: 'UK and EU data storage, ICO-ready reporting, and full special category data handling — built to the standard from day one.',
     accent: '#f0fdf4',
   },
   {

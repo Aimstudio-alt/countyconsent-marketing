@@ -34,12 +34,12 @@ const BASE_GOLFERS: Golfer[] = [
   {
     id: 3, first_name: "Ruby", last_name: "Sinclair", dob: "21 Jun 2012",
     parent_email: "m.sinclair@email.com", flagged_own_email: false, medical: null,
-    emergency_contact: "Priya Sinclair · 07700 900334", gp: "Dr S. Baxter · Riverside Medical Practice · 01423 555 021",
+    emergency_contact: "Priya Sinclair · 07700 900334", gp: "Dr S. Baxter · Riverside Medical Practice · 0191 498 0123",
   },
   {
     id: 4, first_name: "Harvey", last_name: "Nolan", dob: "09 Nov 2011",
     parent_email: "d.nolan@email.com", flagged_own_email: false, medical: null,
-    emergency_contact: "David Nolan · 07700 900447", gp: "Dr E. Whitmore · Northgate Surgery · 01904 555 088",
+    emergency_contact: "David Nolan · 07700 900447", gp: "Dr E. Whitmore · Northgate Surgery · 0191 498 0456",
   },
 ];
 
@@ -823,7 +823,7 @@ function Screen7({ golfers, scope, orgName, onPrint }: { golfers: Golfer[]; scop
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
           <a href="/pricing" className="inline-flex items-center gap-2 text-white text-sm font-bold px-6 py-2 rounded-xl shadow-sm transition-all hover:opacity-90"
             style={{ background: "linear-gradient(135deg, #166534, #15803d)" }}>
-            Get started for free
+            See pricing
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
           </a>
         </div>
@@ -1026,11 +1026,7 @@ export default function DemoPage() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
             <div className="flex items-center gap-6">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#155230" }}>
-                  <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944z" clipRule="evenodd" />
-                  </svg>
-                </div>
+                <img src="/logo.png" alt="CountyConsent" width={32} height={32} className="w-8 h-8 rounded-xl flex-shrink-0" />
                 <span className="font-bold text-white text-sm">CountyConsent</span>
               </div>
               <div className="hidden sm:flex items-center gap-1">

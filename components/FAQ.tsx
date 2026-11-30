@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: 'Where is our data stored?',
-    a: 'All data is stored securely in the UK, on UK-based servers. We never transfer data outside the UK or EEA. Your data handling is fully GDPR compliant.',
+    a: 'Your data is stored in the UK and EU. A small number of service providers, such as our email and payment providers, are based in the US. Any transfer is covered by UK-approved safeguards such as the International Data Transfer Agreement or Standard Contractual Clauses. Your data handling is built to support UK GDPR compliance.',
   },
   {
     q: 'Can we cancel anytime?',

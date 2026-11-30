@@ -6,7 +6,7 @@ const points = [
   { text: 'UK GDPR compliant for special category data' },
   { text: 'Full audit exports for ICO requests' },
   { text: 'Subject Access Request support built in' },
-  { text: 'Respond to any data request within the 30-day legal requirement' },
+  { text: 'Respond to any data request within the one-month legal requirement' },
 ]
 
 export default function Compliance() {
@@ -64,8 +64,8 @@ export default function Compliance() {
           <div className="flex flex-col gap-6">
             <AuditMockup />
             <div className="rounded-2xl p-7 text-center" style={{background:'linear-gradient(135deg,#0a2818,#155230)'}}>
-              <div className="text-5xl font-black text-white mb-2" style={{textShadow:'0 0 30px rgba(34,132,80,0.5)'}}>30</div>
-              <div className="text-green-200 font-bold text-lg mb-1">days legal deadline</div>
+              <div className="text-5xl font-black text-white mb-2" style={{textShadow:'0 0 30px rgba(34,132,80,0.5)'}}>1</div>
+              <div className="text-green-200 font-bold text-lg mb-1">month legal deadline</div>
               <div className="text-green-300 text-sm">to respond to any Subject Access Request</div>
               <div className="mt-5 pt-5 border-t border-white/10">
                 <p className="text-white/70 text-sm">CountyConsent generates a ready-to-send response in seconds.</p>

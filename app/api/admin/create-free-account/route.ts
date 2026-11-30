@@ -82,13 +82,14 @@ export async function POST(request: NextRequest) {
 
   // Send password reset email so the user sets their own password on first login.
   // Uses the anon client so Supabase sends its standard recovery email.
-  const origin = new URL(request.url).origin
   const anonClient = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
   )
   const { error: resetError } = await anonClient.auth.resetPasswordForEmail(email, {
-    redirectTo: `${origin}/dashboard`,
+    // The set-password page lives in the app, not on this marketing site
+    // (which has no /dashboard) — same page the app's own reset flow uses.
+    redirectTo: `${process.env.NEXT_PUBLIC_APP_LOGIN_URL || 'https://countyconsent.uk'}/auth/update-password`,
   })
 
   if (resetError) {

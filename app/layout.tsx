@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   },
   title: 'CountyConsent — Junior Safeguarding for Golf',
   description:
-    'CountyConsent is the only GDPR-compliant digital consent system built specifically for county golf unions — so your staff have the right information, at the right time, every time.',
+    'CountyConsent is a GDPR-compliant digital consent system built specifically for golf clubs and county unions, so your staff have the right information, at the right time, every time.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://countyconsent.co.uk'),
   openGraph: {
     title: 'CountyConsent — Junior Golf Consent & Safeguarding',

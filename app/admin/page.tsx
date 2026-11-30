@@ -220,12 +220,7 @@ export default function AdminPage() {
       <div className="min-h-screen flex items-center justify-center px-6" style={{background:'#f7f5ee'}}>
         <div className="w-full max-w-sm">
           <div className="text-center mb-8">
-            <div className="w-12 h-12 rounded-2xl mx-auto mb-4 flex items-center justify-center"
-              style={{background:'linear-gradient(135deg,#155230,#1a6b3e)'}}>
-              <svg style={{width:'20px',height:'20px'}} fill="none" stroke="white" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </div>
+            <img src="/logo.png" alt="CountyConsent" width={48} height={48} className="w-12 h-12 rounded-2xl mx-auto mb-4 block" />
             <h1 className="text-2xl font-black text-gray-900">Admin Login</h1>
             <p className="text-sm text-gray-500 mt-1">CountyConsent super admin</p>
           </div>
@@ -275,12 +270,7 @@ export default function AdminPage() {
       <header className="bg-white border-b border-gray-100 sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl flex items-center justify-center"
-              style={{background:'linear-gradient(135deg,#155230,#1a6b3e)'}}>
-              <svg style={{width:'16px',height:'16px'}} fill="none" stroke="white" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </div>
+            <img src="/logo.png" alt="CountyConsent" width={32} height={32} className="w-8 h-8 rounded-xl flex-shrink-0" />
             <span className="font-bold text-gray-900">CountyConsent</span>
             <span className="text-xs font-semibold px-2.5 py-1 rounded-full border"
               style={{background:'#edf7f2',borderColor:'#a7d9bc',color:'#155230'}}>
@@ -468,7 +458,7 @@ export default function AdminPage() {
                 {freeError && <div className="rounded-xl p-3 text-sm text-red-700 bg-red-50">{freeError}</div>}
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1.5">Organisation name</label>
-                  <input type="text" required placeholder="e.g. Durham County Golf Union"
+                  <input type="text" required placeholder="e.g. Westshire County Golf Union"
                     value={freeForm.orgName}
                     onChange={e => setFreeForm(prev => ({ ...prev, orgName: e.target.value }))}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-700" />
@@ -538,9 +528,9 @@ export default function AdminPage() {
             <form onSubmit={handleCreate} className="p-6 space-y-4">
               {createError && <div className="rounded-xl p-3 text-sm text-red-700 bg-red-50">{createError}</div>}
               {[
-                { label: 'County union name', name: 'countyUnionName', type: 'text', placeholder: 'e.g. Durham County Golf Union' },
+                { label: 'County union name', name: 'countyUnionName', type: 'text', placeholder: 'e.g. Westshire County Golf Union' },
                 { label: 'Secretary full name', name: 'secretaryName', type: 'text', placeholder: 'e.g. Jane Smith' },
-                { label: 'Email address', name: 'email', type: 'email', placeholder: 'jane@durhamgolf.org' },
+                { label: 'Email address', name: 'email', type: 'email', placeholder: 'jane@mycountyunion.org' },
                 { label: 'Phone number', name: 'phone', type: 'tel', placeholder: '07700 900000' },
                 { label: 'Password', name: 'password', type: 'password', placeholder: 'Min. 8 characters' },
               ].map(({ label, name, type, placeholder }) => (

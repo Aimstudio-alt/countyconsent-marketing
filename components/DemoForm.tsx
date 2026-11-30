@@ -116,7 +116,7 @@ export default function DemoForm() {
                   type="text"
                   required
                   className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-gray-900 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent transition"
-                  placeholder="e.g. Yorkshire County Golf Union or Hexham Golf Club"
+                  placeholder="e.g. Westshire County Golf Union or Ashgrove Golf Club"
                 />
               </div>
 
