@@ -29,8 +29,8 @@ export default function WelcomePage() {
             {[
               {
                 step: '1',
-                title: 'Check your inbox',
-                desc: 'We\'ve sent a welcome email with your account details and a link to your dashboard.',
+                title: 'Confirm your email address',
+                desc: 'We\'ve emailed you a link to confirm your address. Your dashboard opens as soon as you\'ve confirmed it and your payment has gone through.',
               },
               {
                 step: '2',

@@ -134,8 +134,9 @@ function SignupForm() {
                 <strong>{form.email}</strong>.
               </p>
               <p className="text-gray-600 text-sm leading-relaxed">
-                Your account has been created but isn&apos;t active yet. Access to your dashboard
-                begins once we&apos;ve received payment.
+                Your account has been created but isn&apos;t active yet. Please confirm your email
+                address using the link we&apos;ve just sent you. Access to your dashboard begins once
+                you&apos;ve confirmed it and we&apos;ve received payment.
               </p>
               <Link href="/" className="inline-block mt-6 text-sm font-semibold" style={{ color: '#155230' }}>
                 ← Back to home

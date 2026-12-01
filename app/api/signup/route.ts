@@ -1,29 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
-import Stripe from 'stripe'
 import { createServiceClient } from '@/lib/supabase'
 import { resend, FROM_EMAIL, ADMIN_EMAIL } from '@/lib/resend'
 import { MONTHLY_PRICE, ACCOUNT_TYPE_LABEL } from '@/lib/pricing'
-
-function getStripeClient() {
-  // Default to TEST mode — live billing requires an explicit STRIPE_MODE=live
-  // opt-in so a fresh deploy can never take a real payment before env vars are
-  // set and tested.
-  const isTest = process.env.STRIPE_MODE !== 'live'
-  const key = isTest ? process.env.TEST_STRIPE_SECRET_KEY! : process.env.STRIPE_SECRET_KEY!
-  return { stripe: new Stripe(key), isTest }
-}
-
-// Monthly price is forked by account type:
-//   golf_club    → £99/month   (STRIPE_CLUB_PRICE_ID)
-//   county_union → £199/month  (STRIPE_COUNTY_PRICE_ID)
-// Live vs test price IDs are selected by STRIPE_MODE. Annual billing has been
-// retired — there is a single monthly price per account type.
-function getPriceId(accountType: 'county_union' | 'golf_club', isTest: boolean) {
-  if (accountType === 'golf_club') {
-    return isTest ? process.env.TEST_STRIPE_CLUB_PRICE_ID! : process.env.STRIPE_CLUB_PRICE_ID!
-  }
-  return isTest ? process.env.TEST_STRIPE_COUNTY_PRICE_ID! : process.env.STRIPE_COUNTY_PRICE_ID!
-}
+import { createSignupCheckout } from '@/lib/checkout'
+import { confirmationEmail, confirmationUrl } from '@/lib/signup-confirmation'
 
 export async function POST(request: NextRequest) {
   try {
@@ -60,14 +40,20 @@ export async function POST(request: NextRequest) {
 
     const supabase = createServiceClient()
 
-    const { data: authData, error: authError } = await supabase.auth.admin.createUser({
+    // The address is NOT marked confirmed: generateLink("signup") creates the
+    // user unconfirmed and returns a one-time confirmation token, which we
+    // email below. Supabase refuses a password sign-in until it's confirmed,
+    // and the app's access check refuses an unconfirmed user as well.
+    const { data: authData, error: authError } = await supabase.auth.admin.generateLink({
+      type: 'signup',
       email,
       password,
-      email_confirm: true,
-      user_metadata: {
-        county_union_name: countyUnionName,
-        secretary_name: secretaryName,
-        account_type: resolvedAccountType,
+      options: {
+        data: {
+          county_union_name: countyUnionName,
+          secretary_name: secretaryName,
+          account_type: resolvedAccountType,
+        },
       },
     })
 
@@ -85,6 +71,7 @@ export async function POST(request: NextRequest) {
     }
 
     const userId = authData.user.id
+    const hashedToken = authData.properties?.hashed_token
 
     const { error: insertError } = await supabase.from('counties').insert({
       supabase_user_id: userId,
@@ -95,6 +82,9 @@ export async function POST(request: NextRequest) {
       phone,
       plan,
       subscription_status: 'pending_payment',
+      // Recorded so the abandoned-sign-up job can tell the two apart: card
+      // sign-ups that never pay are cleaned up; invoice ones never are.
+      payment_method: isInvoice ? 'invoice' : 'card',
       account_type: resolvedAccountType,
       // parent_county_id grants a county union visibility of the club's golfers
       // via affiliated-club search, so it must be set deliberately by an
@@ -112,12 +102,34 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // ── Confirm-your-email message (both paths) ─────────────────────────────
+    const appLoginUrl = process.env.NEXT_PUBLIC_APP_LOGIN_URL || 'https://countyconsent.uk'
+    if (hashedToken) {
+      const { subject, html, text } = confirmationEmail({
+        name: secretaryName,
+        orgName: countyUnionName,
+        url: confirmationUrl(appLoginUrl, hashedToken),
+        invoice: isInvoice,
+      })
+      try {
+        await resend.emails.send({ from: FROM_EMAIL, to: email, subject, html, text })
+      } catch (mailErr) {
+        // The account exists; without this email the person can't confirm.
+        // Logged so support can resend it.
+        console.error('[signup] confirmation email failed:', mailErr instanceof Error ? mailErr.message : String(mailErr), { userId })
+      }
+    } else {
+      console.error('[signup] generateLink returned no confirmation token', { userId })
+    }
+
     // ── Invoice path ────────────────────────────────────────────────────────
-    // The account now exists in exactly the same pre-payment state a card signup
-    // has (counties row, subscription_status 'pending_payment', no staff_profiles
-    // and no Stripe objects). We do NOT create a Stripe session or grant access —
-    // the account is activated manually once the invoice is paid. Notify admin so
-    // an invoice can be raised in FreeAgent.
+    // The account now exists in the same pre-payment state a card signup has:
+    // counties row with subscription_status 'pending_payment' and no Stripe
+    // objects. No Stripe session is created. The app's access check
+    // (my_access_level() / lib/billing-access.ts in the app repo) gives a
+    // pending_payment county NO dashboard access until an administrator sets
+    // it to 'active' once the invoice is paid, and the address must be
+    // confirmed too. Notify admin so an invoice can be raised in FreeAgent.
     if (isInvoice) {
       const price = MONTHLY_PRICE[resolvedAccountType]
       const typeLabel = ACCOUNT_TYPE_LABEL[resolvedAccountType]
@@ -144,7 +156,7 @@ export async function POST(request: NextRequest) {
               </ul>
               <p style="color: #6b7280; font-size: 13px; margin-top: 16px;">
                 The account is created with subscription_status = 'pending_payment' and has no
-                dashboard access until you activate it.
+                dashboard access until you set it to active (and the person has confirmed their email).
               </p>
             </div>
           `,
@@ -159,37 +171,16 @@ export async function POST(request: NextRequest) {
     }
 
     // ── Card path (Stripe checkout) ───────────────────────────────────────────
-    const { stripe, isTest } = getStripeClient()
-    const priceId = getPriceId(resolvedAccountType, isTest)
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://countyconsent.co.uk'
-
-    const session = await stripe.checkout.sessions.create({
-      mode: 'subscription',
-      payment_method_types: ['card'],
-      customer_email: email,
-      line_items: [{ price: priceId, quantity: 1 }],
-      metadata: {
-        supabase_user_id: userId,
-        plan,
-        account_type: resolvedAccountType,
-      },
-      subscription_data: {
-        metadata: {
-          supabase_user_id: userId,
-          county_union_name: countyUnionName,
-          governing_body: governingBody,
-          secretary_name: secretaryName,
-          phone,
-          plan,
-          account_type: resolvedAccountType,
-          ...(resolvedAccountType === 'golf_club' && parentCountyName
-            ? { parent_county_name: parentCountyName }
-            : {}),
-        },
-      },
-      success_url: `${appUrl}/welcome?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${appUrl}/signup?plan=${plan}`,
-      allow_promotion_codes: true,
+    // Payment can happen before the email is confirmed; access needs both.
+    const session = await createSignupCheckout({
+      supabaseUserId: userId,
+      email,
+      accountType: resolvedAccountType,
+      countyUnionName,
+      governingBody,
+      secretaryName,
+      phone,
+      parentCountyName,
     })
 
     return NextResponse.json({ url: session.url })
