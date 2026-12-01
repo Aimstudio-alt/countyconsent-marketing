@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { createServiceClient } from '@/lib/supabase'
 import { resend, FROM_EMAIL, ADMIN_EMAIL } from '@/lib/resend'
+import { markCheckoutAbandoned } from '@/lib/stripe-events'
 
 type Service = ReturnType<typeof createServiceClient>
 
@@ -132,6 +133,14 @@ export async function POST(request: NextRequest) {
       break
     }
 
+    case 'checkout.session.expired': {
+      // Started paying for a sign-up, never finished. Only a county still
+      // pending_payment is marked abandoned; the app's daily job deletes it
+      // after 14 days if it is completely empty.
+      await markCheckoutAbandoned(supabase, event.data.object as Stripe.Checkout.Session)
+      break
+    }
+
     case 'customer.subscription.created': {
       const subscription = event.data.object as Stripe.Subscription
 
@@ -186,6 +195,7 @@ export async function POST(request: NextRequest) {
                 </p>
                 <p style="color: #4b5563; line-height: 1.6; margin: 0 0 24px;">
                   Use the email address and password you chose during signup to log in to your dashboard.
+                  If you haven't yet, first confirm your email address using the link we sent you when you signed up.
                 </p>
                 <a href="${appLoginUrl}"
                   style="display: inline-block; background: linear-gradient(135deg, #155230, #1a6b3e); color: white; text-decoration: none; font-weight: 600; font-size: 15px; padding: 14px 28px; border-radius: 10px; margin-bottom: 24px;">
