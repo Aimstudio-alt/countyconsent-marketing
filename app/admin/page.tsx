@@ -23,7 +23,6 @@ type County = {
   is_complimentary: boolean
   created_at: string
   last_login: string | null
-  stripe_customer_id: string | null
 }
 
 type FreeAccountResult = {

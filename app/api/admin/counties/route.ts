@@ -27,12 +27,13 @@ export async function GET(request: NextRequest) {
 
   const { data: counties, error } = await supabase
     .from('counties')
-    .select('*')
+    // Explicit columns: never send the Golf Genius key or Stripe ids to a browser.
+    .select('id, created_at, supabase_user_id, county_union_name, governing_body, secretary_name, email, phone, plan, subscription_status, account_type, parent_county_id, is_complimentary, payment_method, custom_price')
     .order('created_at', { ascending: false })
 
   if (error) {
     console.error('[admin/counties GET]', error.message)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return NextResponse.json({ error: 'Could not load counties.' }, { status: 500 })
   }
 
   // Fetch last login for each county from auth.users

@@ -3,6 +3,36 @@ import Stripe from 'stripe'
 import { createServiceClient } from '@/lib/supabase'
 import { resend, FROM_EMAIL, ADMIN_EMAIL } from '@/lib/resend'
 
+type Service = ReturnType<typeof createServiceClient>
+
+// Stripe ids live in counties_private (service role only), never on counties,
+// which every staff member of the county can read. Keyed by county id.
+async function saveStripeIds(
+  supabase: Service,
+  supabaseUserId: string,
+  ids: { stripe_customer_id: string; stripe_subscription_id: string | null },
+) {
+  const { data: county } = await supabase
+    .from('counties')
+    .select('id')
+    .eq('supabase_user_id', supabaseUserId)
+    .maybeSingle()
+  if (!county) return
+  const { error } = await supabase
+    .from('counties_private')
+    .upsert({ county_id: county.id, ...ids, updated_at: new Date().toISOString() }, { onConflict: 'county_id' })
+  if (error) console.error('[webhook] counties_private upsert failed:', error.message, { countyId: county.id })
+}
+
+async function countyIdForSubscription(supabase: Service, subscriptionId: string): Promise<string | null> {
+  const { data } = await supabase
+    .from('counties_private')
+    .select('county_id')
+    .eq('stripe_subscription_id', subscriptionId)
+    .maybeSingle()
+  return data?.county_id ?? null
+}
+
 // Default to TEST — live requires an explicit STRIPE_MODE=live opt-in, mirroring
 // /api/signup so the webhook always agrees with the mode signup ran in. Resolves
 // both the secret key and the webhook signing secret for the active mode.
@@ -46,11 +76,13 @@ export async function POST(request: NextRequest) {
         await supabase
           .from('counties')
           .update({
-            stripe_customer_id: customerId,
-            stripe_subscription_id: subscriptionId || null,
             subscription_status: session.payment_status === 'paid' ? 'active' : 'trialing',
           })
           .eq('supabase_user_id', supabaseUserId)
+        await saveStripeIds(supabase, supabaseUserId, {
+          stripe_customer_id: customerId,
+          stripe_subscription_id: subscriptionId || null,
+        })
 
         const { data: county } = await supabase
           .from('counties')
@@ -119,12 +151,12 @@ export async function POST(request: NextRequest) {
 
       await supabase
         .from('counties')
-        .update({
-          stripe_customer_id: customer.id,
-          stripe_subscription_id: subscription.id,
-          subscription_status: subscription.status,
-        })
+        .update({ subscription_status: subscription.status })
         .eq('supabase_user_id', supabaseUserId)
+      await saveStripeIds(supabase, supabaseUserId, {
+        stripe_customer_id: customer.id,
+        stripe_subscription_id: subscription.id,
+      })
 
       await supabase.from('subscribers').upsert({
         stripe_customer_id: customer.id,
@@ -192,10 +224,13 @@ export async function POST(request: NextRequest) {
     case 'customer.subscription.updated': {
       const subscription = event.data.object as Stripe.Subscription
       if (!subscription.metadata?.supabase_user_id) break
-      await supabase
-        .from('counties')
-        .update({ subscription_status: subscription.status })
-        .eq('stripe_subscription_id', subscription.id)
+      const updatedCountyId = await countyIdForSubscription(supabase, subscription.id)
+      if (updatedCountyId) {
+        await supabase
+          .from('counties')
+          .update({ subscription_status: subscription.status })
+          .eq('id', updatedCountyId)
+      }
       await supabase
         .from('subscribers')
         .update({ status: subscription.status })
@@ -206,10 +241,13 @@ export async function POST(request: NextRequest) {
     case 'customer.subscription.deleted': {
       const subscription = event.data.object as Stripe.Subscription
       if (!subscription.metadata?.supabase_user_id) break
-      await supabase
-        .from('counties')
-        .update({ subscription_status: 'cancelled' })
-        .eq('stripe_subscription_id', subscription.id)
+      const deletedCountyId = await countyIdForSubscription(supabase, subscription.id)
+      if (deletedCountyId) {
+        await supabase
+          .from('counties')
+          .update({ subscription_status: 'cancelled' })
+          .eq('id', deletedCountyId)
+      }
       await supabase
         .from('subscribers')
         .update({ status: 'cancelled' })
