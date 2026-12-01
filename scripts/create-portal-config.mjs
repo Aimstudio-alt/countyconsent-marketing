@@ -9,7 +9,8 @@
 // STRIPE_PORTAL_CONFIG_ID (countyconsent-marketing, Production + Preview).
 //
 // The settings mirror lib/portal-config.ts (kept in step by
-// tests/portal-config.test.ts).
+// tests/portal-config.test.ts). Created in live Stripe on 2026-12-03 as
+// bpc_1UhxixDAZVfNpWto2DPG3jPV.
 import Stripe from 'stripe'
 
 const APP = 'countyconsent-billing'
@@ -27,9 +28,11 @@ const CONFIG = {
       enabled: true,
       mode: 'at_period_end',
       proration_behavior: 'none',
-      cancellation_reason: { enabled: false, options: [] },
+      // Stripe requires the list even with the survey off (an empty list is
+      // dropped and refused). Same list as ReferenceSentinel's; not shown.
+      cancellation_reason: { enabled: false, options: ['too_expensive', 'missing_features', 'switched_service', 'unused', 'other'] },
     },
-    customer_update: { enabled: false, allowed_updates: [] },
+    customer_update: { enabled: false },
     subscription_update: { enabled: false },
   },
   login_page: { enabled: false },

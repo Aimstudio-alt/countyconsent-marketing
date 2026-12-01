@@ -3,6 +3,7 @@
 // shared SentinelHQ Stripe account shows its own name, links and return URL
 // instead of the account default. Created once by
 // scripts/create-portal-config.mjs; its id goes in STRIPE_PORTAL_CONFIG_ID.
+// Live: bpc_1UhxixDAZVfNpWto2DPG3jPV (created 2026-12-03).
 
 export const PORTAL_CONFIG_APP = 'countyconsent-billing'
 
@@ -20,9 +21,10 @@ export const PORTAL_CONFIG = {
       enabled: true,
       mode: 'at_period_end',
       proration_behavior: 'none',
-      cancellation_reason: { enabled: false, options: [] as string[] },
+      // Stripe requires the list even with the survey off. Not shown.
+      cancellation_reason: { enabled: false, options: ['too_expensive', 'missing_features', 'switched_service', 'unused', 'other'] },
     },
-    customer_update: { enabled: false, allowed_updates: [] as string[] },
+    customer_update: { enabled: false },
     subscription_update: { enabled: false },
   },
   login_page: { enabled: false },
