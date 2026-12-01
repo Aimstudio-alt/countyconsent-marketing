@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { createSignupCheckout, getStripeClient } from '@/lib/checkout'
+import { portalSessionParams } from '@/lib/portal-config'
 
 // POST /api/billing-link — called server-to-server by the app's
 // /api/billing/resume-checkout with the signed-in user's own Supabase access
@@ -41,10 +42,11 @@ export async function POST(request: NextRequest) {
     const reusable = ['past_due', 'active', 'trialing'].includes(county.subscription_status ?? '')
     if (reusable && priv?.stripe_customer_id) {
       const { stripe } = getStripeClient()
-      const portal = await stripe.billingPortal.sessions.create({
-        customer: priv.stripe_customer_id,
-        return_url: `${appLoginUrl}/dashboard`,
-      })
+      // CountyConsent's own portal configuration (STRIPE_PORTAL_CONFIG_ID),
+      // so the portal shows our name, links and return URL.
+      const portal = await stripe.billingPortal.sessions.create(
+        portalSessionParams(priv.stripe_customer_id, `${appLoginUrl}/dashboard`, process.env.STRIPE_PORTAL_CONFIG_ID),
+      )
       return NextResponse.json({ url: portal.url })
     }
 
