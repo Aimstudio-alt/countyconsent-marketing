@@ -12,33 +12,29 @@ export const metadata: Metadata = {
   verification: {
     google: 'elOGT0nfkQPMg0fqY127indq6a6ZBmKYcnG_cemDgdM',
   },
-  title: 'CountyConsent — Junior Safeguarding for Golf',
+  title: 'CountyConsent | Junior Golf Consent and Safeguarding',
   description:
     'CountyConsent is a GDPR-compliant digital consent system built specifically for golf clubs and county unions, so your staff have the right information, at the right time, every time.',
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://countyconsent.co.uk'),
+  // Fixed, not from env: og:image / twitter:image must always be absolute
+  // https URLs on the public site, whatever NEXT_PUBLIC_APP_URL is set to.
+  metadataBase: new URL('https://countyconsent.co.uk'),
   openGraph: {
-    title: 'CountyConsent — Junior Golf Consent & Safeguarding',
+    title: 'CountyConsent | Junior Golf Consent and Safeguarding',
     description:
       'GDPR-compliant parental consent and safeguarding for junior golf. Built for clubs, county unions, and tour organisers across the UK and Ireland.',
     type: 'website',
     url: 'https://countyconsent.co.uk',
     siteName: 'CountyConsent',
     locale: 'en_GB',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'CountyConsent — Junior Golf Consent & Safeguarding',
-      },
-    ],
+    // og:image comes from app/opengraph-image.png (+ .alt.txt): Next adds the
+    // absolute URL, width, height and type for every page.
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CountyConsent — Junior Golf Consent & Safeguarding',
+    title: 'CountyConsent | Junior Golf Consent and Safeguarding',
     description:
       'GDPR-compliant parental consent and safeguarding for junior golf. Built for clubs, county unions, and tour organisers across the UK and Ireland.',
-    images: ['/og-image.png'],
+    // twitter:image comes from app/twitter-image.png (+ .alt.txt).
   },
 }
 

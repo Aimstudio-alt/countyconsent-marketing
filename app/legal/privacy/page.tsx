@@ -5,7 +5,7 @@ import LegalLayout from '@/components/LegalLayout'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — CountyConsent',
+  title: 'Privacy Policy | CountyConsent',
   description: 'How SentinelHQ Ltd collects, uses and protects personal data on CountyConsent.',
 }
 

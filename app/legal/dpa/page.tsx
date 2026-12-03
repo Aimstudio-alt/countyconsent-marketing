@@ -5,7 +5,7 @@ import LegalLayout from '@/components/LegalLayout'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Data Processing Agreement — CountyConsent',
+  title: 'Data Processing Agreement | CountyConsent',
   description: 'The data processing agreement between SentinelHQ Ltd and CountyConsent customers.',
 }
 

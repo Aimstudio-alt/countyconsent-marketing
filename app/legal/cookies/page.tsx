@@ -5,7 +5,7 @@ import LegalLayout from '@/components/LegalLayout'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy — CountyConsent',
+  title: 'Cookie Policy | CountyConsent',
   description: 'How CountyConsent uses cookies and similar technologies.',
 }
 
