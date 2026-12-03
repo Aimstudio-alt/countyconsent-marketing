@@ -5,7 +5,7 @@ import LegalLayout from '@/components/LegalLayout'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — CountyConsent',
+  title: 'Terms of Service | CountyConsent',
   description: 'The terms governing use of the CountyConsent service.',
 }
 

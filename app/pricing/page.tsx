@@ -5,8 +5,8 @@ import FAQ from '@/components/FAQ'
 import { Brand } from '@/components/Brand'
 
 export const metadata: Metadata = {
-  title: 'Pricing — CountyConsent',
-  description: 'Simple, transparent monthly pricing for CountyConsent — everything included, no hidden fees.',
+  title: 'Pricing | CountyConsent',
+  description: 'Simple, transparent monthly pricing for CountyConsent: everything included, no hidden fees.',
 }
 
 export default function PricingPage() {
