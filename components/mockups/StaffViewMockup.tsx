@@ -66,7 +66,6 @@ export default function StaffViewMockup() {
               </div>
             </div>
 
-            <p className="text-center text-xs text-muted pt-1">Available offline · last synced 30 seconds ago</p>
           </div>
         </div>
       </div>

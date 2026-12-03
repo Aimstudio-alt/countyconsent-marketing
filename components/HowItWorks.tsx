@@ -16,7 +16,7 @@ const steps = [
     number: '02',
     label: 'Confirm',
     title: 'Check the contact details',
-    description: 'Imported emails are held unconfirmed until someone confirms each one genuinely belongs to a parent or guardian. Nothing is ever sent until they are.',
+    description: 'Emails imported from a spreadsheet are held unconfirmed until someone confirms each one genuinely belongs to a parent or guardian. Nothing is sent to them until they are.',
     mockup: null,
   },
   {

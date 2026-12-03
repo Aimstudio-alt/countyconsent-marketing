@@ -46,7 +46,7 @@ export default function EmailMockup() {
                   Complete consent form →
                 </button>
                 <p className="text-center text-xs text-muted">
-                  Secure link · expires in 7 days
+                  Secure link · expires in 60 days
                 </p>
               </div>
             </div>

@@ -48,7 +48,7 @@ const features = [
       </svg>
     ),
     title: 'Consent expiry tracking',
-    description: 'Automatic alerts when consent is approaching renewal. Never take a junior away on outdated consent again.',
+    description: 'The dashboard flags consent that expires within the next 30 days, so you can renew it before a trip.',
   },
   {
     icon: (
