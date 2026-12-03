@@ -1,57 +1,226 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ──────────────────────────────────────────────────────────────────────────
+   CountyConsent theme: the ONE place to re-skin the site.
 
-  /* Brand colours */
-  --color-brand-950: #051409;
-  --color-brand-900: #0a2818;
-  --color-brand-800: #0f3d24;
-  --color-brand-700: #155230;
-  --color-brand-600: #1a6b3e;
-  --color-brand-500: #228450;
-  --color-brand-400: #34a866;
-  --color-brand-100: #d4ede0;
-  --color-brand-50:  #edf7f2;
+   1. Raw values live in :root as --cc-* custom properties.
+   2. @theme maps them onto Tailwind utilities (bg-ink, text-muted,
+      border-line, bg-warm, font-display, shadow-card, ...).
+   3. The component classes further down (.btn-primary, .card, .section, ...)
+      are built only from these variables.
 
-  --color-gold-700: #92620a;
-  --color-gold-600: #b07c12;
-  --color-gold-500: #c9921c;
-  --color-gold-400: #e0aa30;
-  --color-gold-300: #f0c050;
-  --color-gold-100: #fdf0cb;
-  --color-gold-50:  #fffaeb;
-
-  --color-cream: #fdfcf8;
-  --color-cream-dark: #f7f5ee;
-}
+   Change a value in :root and every page follows. Avoid hex values in
+   components; reach for a token instead.
+   ────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  --background: #fdfcf8;
-  --foreground: #0f1a10;
+  /* Ink (primary): text, primary buttons, the logo shield */
+  --cc-ink:          #131313;
+  --cc-ink-hover:    #2a2a2a;
+  --cc-on-ink:       #ffffff;
+
+  /* Text */
+  --cc-text:         #131313;   /* headings and strong text */
+  --cc-body:         #3d3b36;   /* long-form body copy */
+  --cc-muted:        #6c6960;   /* secondary text, "Consent" in the word mark */
+  --cc-subtle:       #8e8a80;   /* captions, decorative glyphs (not for body text) */
+
+  /* Surfaces */
+  --cc-surface:      #ffffff;   /* page background, cards */
+  --cc-warm:         #f4f3ee;   /* alternate sections, panels */
+  --cc-warm-deep:    #ebe9e2;   /* hover on warm, tracks, chips */
+
+  /* Borders */
+  --cc-line:         #e6e4dd;   /* soft hairline: cards, dividers */
+  --cc-line-strong:  #d3d0c7;   /* inputs, secondary buttons */
+
+  /* Semantic states: only for errors, warnings and status in product mockups */
+  --cc-danger:       #b42318;
+  --cc-danger-bg:    #fdecea;
+  --cc-danger-line:  #f3b8b0;
+  --cc-warning:      #92400e;
+  --cc-warning-bg:   #fef4e0;
+  --cc-warning-line: #f6d49a;
+
+  /* Shape */
+  --cc-radius-sm:    8px;       /* buttons, inputs */
+  --cc-radius:       12px;      /* cards */
+  --cc-radius-lg:    16px;      /* large panels */
+
+  --cc-shadow-card:  0 1px 0 rgba(19,19,19,0.04), 0 1px 2px rgba(19,19,19,0.04);
+  --cc-shadow-raise: 0 1px 3px rgba(19,19,19,0.06), 0 4px 12px rgba(19,19,19,0.05);
+  --cc-shadow-pop:   0 12px 30px rgba(19,19,19,0.10), 0 2px 6px rgba(19,19,19,0.06);
+
+  /* Browser / home-screen theme colour lives in app/layout.tsx (viewport.themeColor) */
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  -webkit-font-smoothing: antialiased;
+@theme inline {
+  --font-sans:    var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+
+  --color-ink:          var(--cc-ink);
+  --color-ink-hover:    var(--cc-ink-hover);
+  --color-on-ink:       var(--cc-on-ink);
+  --color-text:         var(--cc-text);
+  --color-body:         var(--cc-body);
+  --color-muted:        var(--cc-muted);
+  --color-subtle:       var(--cc-subtle);
+  --color-surface:      var(--cc-surface);
+  --color-warm:         var(--cc-warm);
+  --color-warm-deep:    var(--cc-warm-deep);
+  --color-line:         var(--cc-line);
+  --color-line-strong:  var(--cc-line-strong);
+  --color-danger:       var(--cc-danger);
+  --color-danger-bg:    var(--cc-danger-bg);
+  --color-danger-line:  var(--cc-danger-line);
+  --color-warning:      var(--cc-warning);
+  --color-warning-bg:   var(--cc-warning-bg);
+  --color-warning-line: var(--cc-warning-line);
+
+  /* Tailwind's grey scales re-pointed at warm neutrals, so any gray-* / slate-*
+     utility still in the code stays on-palette. */
+  --color-gray-50:  #faf9f6;
+  --color-gray-100: #f4f3ee;
+  --color-gray-200: #e6e4dd;
+  --color-gray-300: #d3d0c7;
+  --color-gray-400: #a29e94;
+  --color-gray-500: #8e8a80;
+  --color-gray-600: #6c6960;
+  --color-gray-700: #4f4c45;
+  --color-gray-800: #2a2a2a;
+  --color-gray-900: #131313;
+  --color-slate-50:  #faf9f6;
+  --color-slate-100: #f4f3ee;
+  --color-slate-200: #e6e4dd;
+  --color-slate-300: #d3d0c7;
+  --color-slate-400: #a29e94;
+  --color-slate-500: #8e8a80;
+  --color-slate-600: #6c6960;
+  --color-slate-700: #4f4c45;
+  --color-slate-800: #2a2a2a;
+  --color-slate-900: #131313;
+
+  --radius-sm-cc: var(--cc-radius-sm);
+  --radius-cc:    var(--cc-radius);
+  --radius-lg-cc: var(--cc-radius-lg);
+
+  --shadow-card:  var(--cc-shadow-card);
+  --shadow-raise: var(--cc-shadow-raise);
+  --shadow-pop:   var(--cc-shadow-pop);
 }
 
 html { scroll-behavior: smooth; }
 
-/* Gradient text utility */
-.text-gradient {
-  background: linear-gradient(135deg, #155230 0%, #228450 50%, #c9921c 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+body {
+  background: var(--cc-surface);
+  color: var(--cc-text);
+  font-family: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.text-gradient-gold {
-  background: linear-gradient(135deg, #b07c12 0%, #e0aa30 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+h1, h2, h3, .font-display {
+  font-family: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--cc-ink);
+  outline-offset: 2px;
+}
+
+::selection { background: var(--cc-warm-deep); color: var(--cc-ink); }
+
+/* ── Shared components ────────────────────────────────────────────────────── */
+@layer components {
+  /* Layout */
+  .container-cc { max-width: 72rem; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 640px) { .container-cc { padding-inline: 1.5rem; } }
+
+  .section     { padding-block: 4.5rem; background: var(--cc-surface); }
+  .section-alt { padding-block: 4.5rem; background: var(--cc-warm); }
+  @media (min-width: 768px) {
+    .section, .section-alt { padding-block: 6rem; }
+  }
+
+  /* Type */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--cc-muted);
+  }
+  .heading-xl {
+    font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
+    font-weight: 600; letter-spacing: -0.032em; line-height: 1.02; color: var(--cc-text);
+    font-size: 2.5rem;
+  }
+  @media (min-width: 768px) { .heading-xl { font-size: 3.75rem; } }
+  .heading-lg {
+    font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
+    font-weight: 600; letter-spacing: -0.028em; line-height: 1.08; color: var(--cc-text);
+    font-size: 2rem;
+  }
+  @media (min-width: 768px) { .heading-lg { font-size: 2.75rem; } }
+  .lede { font-size: 1.0625rem; line-height: 1.65; color: var(--cc-muted); }
+  @media (min-width: 768px) { .lede { font-size: 1.125rem; } }
+
+  .link { color: var(--cc-ink); text-underline-offset: 3px; }
+  .link:hover { text-decoration: underline; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 44px; padding: 0.625rem 1.125rem;
+    border-radius: var(--cc-radius-sm); border: 1px solid transparent;
+    font-size: 0.875rem; font-weight: 600; line-height: 1; white-space: nowrap;
+    transition: background-color 150ms, border-color 150ms, color 150ms;
+    cursor: pointer;
+  }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-lg { min-height: 52px; padding: 0.875rem 1.5rem; font-size: 1rem; }
+  .btn-primary { background: var(--cc-ink); color: var(--cc-on-ink); border-color: var(--cc-ink); }
+  .btn-primary:hover:not(:disabled) { background: var(--cc-ink-hover); border-color: var(--cc-ink-hover); }
+  .btn-secondary {
+    background: var(--cc-surface); color: var(--cc-ink); border-color: var(--cc-line-strong);
+    box-shadow: 0 1px 2px rgba(19,19,19,0.04);
+  }
+  .btn-secondary:hover:not(:disabled) { background: var(--cc-warm); }
+  .btn-ghost { background: transparent; color: var(--cc-muted); }
+  .btn-ghost:hover:not(:disabled) { color: var(--cc-ink); background: var(--cc-warm); }
+
+  /* Cards */
+  .card {
+    background: var(--cc-surface); border: 1px solid var(--cc-line);
+    border-radius: var(--cc-radius); box-shadow: var(--cc-shadow-card);
+  }
+  .card-warm {
+    background: var(--cc-warm); border: 1px solid var(--cc-line);
+    border-radius: var(--cc-radius);
+  }
+
+  /* Icon tile (inline SVG icons sit inside) */
+  .icon-tile {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.5rem; height: 2.5rem; border-radius: 10px;
+    background: var(--cc-warm); color: var(--cc-ink); flex-shrink: 0;
+  }
+
+  /* Forms */
+  .input {
+    width: 100%; border: 1px solid var(--cc-line-strong); border-radius: var(--cc-radius-sm);
+    background: var(--cc-surface); color: var(--cc-text);
+    padding: 0.75rem 0.875rem; font-size: 1rem;
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  @media (min-width: 640px) { .input { font-size: 0.875rem; } }
+  .input::placeholder { color: var(--cc-subtle); }
+  .input:focus { outline: none; border-color: var(--cc-ink); box-shadow: 0 0 0 3px rgba(19,19,19,0.08); }
+  .label { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--cc-text); margin-bottom: 0.375rem; }
+
+  /* Pills */
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.375rem;
+    border-radius: 9999px; padding: 0.25rem 0.625rem;
+    font-size: 0.75rem; font-weight: 600; line-height: 1.2;
+    background: var(--cc-warm); color: var(--cc-ink); border: 1px solid var(--cc-line);
+  }
 }

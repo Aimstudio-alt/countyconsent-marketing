@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { createClient } from '@supabase/supabase-js'
+import { Brand } from '@/components/Brand'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -37,12 +38,12 @@ type FreeAccountResult = {
 type AuthState = 'loading' | 'unauthenticated' | 'unauthorized' | 'authorized'
 
 const STATUS_STYLES: Record<string, string> = {
-  active: 'bg-green-50 text-green-700 border-green-100',
-  trialing: 'bg-blue-50 text-blue-700 border-blue-100',
-  pilot: 'bg-purple-50 text-purple-700 border-purple-100',
-  pending_payment: 'bg-amber-50 text-amber-700 border-amber-100',
-  suspended: 'bg-gray-100 text-gray-600 border-gray-200',
-  cancelled: 'bg-red-50 text-red-700 border-red-100',
+  active: 'bg-ink text-on-ink border-ink',
+  trialing: 'bg-warm text-ink border-line-strong',
+  pilot: 'bg-warm-deep text-ink border-line-strong',
+  pending_payment: 'bg-warning-bg text-warning border-warning-line',
+  suspended: 'bg-warm text-muted border-line',
+  cancelled: 'bg-danger-bg text-danger border-danger-line',
 }
 
 function fmt(dateStr: string | null) {
@@ -207,8 +208,8 @@ export default function AdminPage() {
   // ── LOADING ──────────────────────────────────────────────
   if (authState === 'loading') {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{background:'#f7f5ee'}}>
-        <div className="w-8 h-8 border-2 border-gray-300 border-t-green-700 rounded-full animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-warm">
+        <div className="w-8 h-8 border-2 border-line-strong border-t-ink rounded-full animate-spin" />
       </div>
     )
   }
@@ -216,28 +217,27 @@ export default function AdminPage() {
   // ── LOGIN ─────────────────────────────────────────────────
   if (authState === 'unauthenticated') {
     return (
-      <div className="min-h-screen flex items-center justify-center px-6" style={{background:'#f7f5ee'}}>
+      <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 bg-warm">
         <div className="w-full max-w-sm">
           <div className="text-center mb-8">
-            <img src="/logo.png" alt="CountyConsent" width={48} height={48} className="w-12 h-12 rounded-2xl mx-auto mb-4 block" />
-            <h1 className="text-2xl font-black text-gray-900">Admin Login</h1>
-            <p className="text-sm text-gray-500 mt-1">CountyConsent super admin</p>
+            <img src="/logo.png" alt="CountyConsent" width={48} height={48} className="w-12 h-12 rounded-xl mx-auto mb-4 block" />
+            <h1 className="text-2xl font-semibold tracking-tight text-text">Admin Login</h1>
+            <p className="text-sm text-muted mt-1">CountyConsent super admin</p>
           </div>
-          <form onSubmit={handleLogin} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 space-y-4">
-            {loginError && <div className="rounded-xl p-3 text-sm text-red-700 bg-red-50">{loginError}</div>}
+          <form onSubmit={handleLogin} className="card rounded-2xl p-6 sm:p-8 space-y-4">
+            {loginError && <div className="rounded-lg p-3 text-sm text-danger bg-danger-bg border border-danger-line">{loginError}</div>}
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Email</label>
+              <label className="label">Email</label>
               <input type="email" required value={loginEmail} onChange={e => setLoginEmail(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-700" />
+                className="input" />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Password</label>
+              <label className="label">Password</label>
               <input type="password" required value={loginPassword} onChange={e => setLoginPassword(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-700" />
+                className="input" />
             </div>
             <button type="submit" disabled={loggingIn}
-              className="w-full py-3 rounded-xl font-bold text-sm text-white transition-all hover:opacity-90 disabled:opacity-60"
-              style={{background:'linear-gradient(135deg,#155230,#1a6b3e)'}}>
+              className="btn btn-primary w-full">
               {loggingIn ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
@@ -249,11 +249,11 @@ export default function AdminPage() {
   // ── UNAUTHORIZED ──────────────────────────────────────────
   if (authState === 'unauthorized') {
     return (
-      <div className="min-h-screen flex items-center justify-center px-6" style={{background:'#f7f5ee'}}>
+      <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 bg-warm">
         <div className="text-center">
-          <p className="text-2xl font-black text-gray-900 mb-2">Access denied</p>
-          <p className="text-gray-500 text-sm mb-6">Your account does not have super admin access.</p>
-          <button onClick={handleLogout} className="text-sm font-semibold underline" style={{color:'#155230'}}>
+          <p className="text-2xl font-semibold tracking-tight text-text mb-2">Access denied</p>
+          <p className="text-muted text-sm mb-6">Your account does not have super admin access.</p>
+          <button onClick={handleLogout} className="link inline-flex items-center min-h-[44px] text-sm font-semibold underline">
             Sign out
           </button>
         </div>
@@ -263,27 +263,25 @@ export default function AdminPage() {
 
   // ── DASHBOARD ─────────────────────────────────────────────
   return (
-    <div className="min-h-screen" style={{background:'#f7f5ee'}}>
+    <div className="min-h-screen bg-warm">
 
       {/* Header */}
-      <header className="bg-white border-b border-gray-100 sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="CountyConsent" width={32} height={32} className="w-8 h-8 rounded-xl flex-shrink-0" />
-            <span className="font-bold text-gray-900">CountyConsent</span>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full border"
-              style={{background:'#edf7f2',borderColor:'#a7d9bc',color:'#155230'}}>
+      <header className="bg-white border-b border-line sticky top-0 z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <Brand size={32} textClassName="text-base hidden sm:inline" />
+            <span className="pill whitespace-nowrap">
               Super Admin
             </span>
           </div>
           <button onClick={handleLogout}
-            className="text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors">
+            className="btn btn-ghost flex-shrink-0">
             Sign out
           </button>
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-6 py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
@@ -293,9 +291,9 @@ export default function AdminPage() {
             { label: 'Pending payment', value: stats.pending },
             { label: 'Suspended / cancelled', value: stats.suspended },
           ].map(({ label, value }) => (
-            <div key={label} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
-              <p className="text-3xl font-black text-gray-900">{value}</p>
-              <p className="text-xs text-gray-500 mt-1">{label}</p>
+            <div key={label} className="card p-4 sm:p-5">
+              <p className="font-display text-3xl font-semibold tabular-nums text-text">{value}</p>
+              <p className="text-xs text-muted mt-1">{label}</p>
             </div>
           ))}
         </div>
@@ -307,19 +305,17 @@ export default function AdminPage() {
             placeholder="Search by name, email or governing body…"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-green-700"
+            className="input flex-1 sm:w-auto"
           />
           <button onClick={() => setShowFreeAccount(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all hover:opacity-90 border"
-            style={{borderColor:'#a7d9bc',color:'#155230',background:'#edf7f2'}}>
+            className="btn btn-secondary">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
             </svg>
             Create free account
           </button>
           <button onClick={() => setShowCreate(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90"
-            style={{background:'linear-gradient(135deg,#155230,#1a6b3e)'}}>
+            className="btn btn-primary">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
             </svg>
@@ -328,61 +324,59 @@ export default function AdminPage() {
         </div>
 
         {/* Table */}
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="card overflow-hidden">
           {dataLoading ? (
             <div className="flex items-center justify-center py-20">
-              <div className="w-6 h-6 border-2 border-gray-200 border-t-green-700 rounded-full animate-spin" />
+              <div className="w-6 h-6 border-2 border-line border-t-ink rounded-full animate-spin" />
             </div>
           ) : filtered.length === 0 ? (
-            <div className="text-center py-20 text-gray-400 text-sm">
+            <div className="text-center py-20 text-muted text-sm">
               {search ? 'No accounts match your search.' : 'No county accounts yet.'}
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-100">
+                  <tr className="border-b border-line bg-warm">
                     {['County', 'Governing body', 'Secretary', 'Email', 'Plan', 'Status', 'Signed up', 'Last login', ''].map(h => (
-                      <th key={h} className="text-left text-xs font-semibold text-gray-500 px-5 py-3.5 whitespace-nowrap">{h}</th>
+                      <th key={h} className="text-left text-xs font-semibold text-muted px-5 py-3.5 whitespace-nowrap">{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-50">
+                <tbody className="divide-y divide-line">
                   {filtered.map(county => (
-                    <tr key={county.id} className="hover:bg-gray-50 transition-colors">
-                      <td className="px-5 py-4 font-semibold text-gray-900 whitespace-nowrap">{county.county_union_name}</td>
-                      <td className="px-5 py-4 text-gray-600 whitespace-nowrap">{county.governing_body}</td>
-                      <td className="px-5 py-4 text-gray-600 whitespace-nowrap">{county.secretary_name}</td>
-                      <td className="px-5 py-4 text-gray-600">{county.email}</td>
+                    <tr key={county.id} className="hover:bg-warm transition-colors">
+                      <td className="px-5 py-4 font-semibold text-text whitespace-nowrap">{county.county_union_name}</td>
+                      <td className="px-5 py-4 text-body whitespace-nowrap">{county.governing_body}</td>
+                      <td className="px-5 py-4 text-body whitespace-nowrap">{county.secretary_name}</td>
+                      <td className="px-5 py-4 text-body">{county.email}</td>
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-2">
-                          <span className="capitalize text-gray-700 font-medium">{county.plan}</span>
+                          <span className="capitalize text-body font-medium">{county.plan}</span>
                           {county.is_complimentary && (
-                            <span className="text-xs font-semibold px-2 py-0.5 rounded-full border"
-                              style={{background:'#f0fdf4',borderColor:'#86efac',color:'#166534'}}>
+                            <span className="pill py-0.5 px-2">
                               Free
                             </span>
                           )}
                         </div>
                       </td>
                       <td className="px-5 py-4">
-                        <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border capitalize ${STATUS_STYLES[county.subscription_status] || 'bg-gray-100 text-gray-600 border-gray-200'}`}>
+                        <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border capitalize ${STATUS_STYLES[county.subscription_status] || 'bg-warm text-muted border-line'}`}>
                           {county.subscription_status.replace('_', ' ')}
                         </span>
                       </td>
-                      <td className="px-5 py-4 text-gray-500 whitespace-nowrap">{fmt(county.created_at)}</td>
-                      <td className="px-5 py-4 text-gray-500 whitespace-nowrap">{fmt(county.last_login)}</td>
+                      <td className="px-5 py-4 text-muted whitespace-nowrap">{fmt(county.created_at)}</td>
+                      <td className="px-5 py-4 text-muted whitespace-nowrap">{fmt(county.last_login)}</td>
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => handleSuspend(county)}
-                            className="text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors hover:bg-gray-50"
-                            style={{borderColor:'#d1d5db',color:'#374151'}}>
+                            className="min-h-[36px] text-xs font-semibold px-3 py-1.5 rounded-lg border border-line-strong text-ink bg-white transition-colors hover:bg-warm">
                             {county.subscription_status === 'suspended' ? 'Reactivate' : 'Suspend'}
                           </button>
                           <button
                             onClick={() => setDeleteTarget(county)}
-                            className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-red-100 text-red-600 transition-colors hover:bg-red-50">
+                            className="min-h-[36px] text-xs font-semibold px-3 py-1.5 rounded-lg border border-danger-line text-danger bg-white transition-colors hover:bg-danger-bg">
                             Delete
                           </button>
                         </div>
@@ -398,15 +392,14 @@ export default function AdminPage() {
 
       {/* Create free account modal */}
       {showFreeAccount && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-6"
-          style={{background:'rgba(0,0,0,0.5)'}}>
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/50">
+          <div className="bg-white rounded-2xl shadow-pop w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div className="p-5 sm:p-6 border-b border-line flex items-center justify-between gap-4">
               <div>
-                <h2 className="font-black text-gray-900 text-lg">Create free account</h2>
-                <p className="text-xs text-gray-500 mt-0.5">Complimentary access — no payment required</p>
+                <h2 className="font-semibold tracking-tight text-text text-lg">Create free account</h2>
+                <p className="text-xs text-muted mt-0.5">Complimentary access — no payment required</p>
               </div>
-              <button onClick={closeFreeModal} className="text-gray-400 hover:text-gray-600">
+              <button onClick={closeFreeModal} className="-mr-2 w-11 h-11 inline-flex items-center justify-center rounded-lg text-muted hover:text-ink hover:bg-warm transition-colors flex-shrink-0">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -414,24 +407,23 @@ export default function AdminPage() {
             </div>
 
             {freeSuccess ? (
-              <div className="p-6 space-y-5">
-                <div className="flex items-center gap-3 p-4 rounded-xl" style={{background:'#edf7f2'}}>
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-                    style={{background:'linear-gradient(135deg,#155230,#1a6b3e)'}}>
-                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="p-5 sm:p-6 space-y-5">
+                <div className="flex items-center gap-3 p-4 rounded-xl bg-warm border border-line">
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 bg-ink">
+                    <svg className="w-4 h-4 text-on-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
                   <div>
-                    <p className="font-bold text-green-900 text-sm">Account created successfully</p>
-                    <p className="text-xs text-green-700 mt-0.5">
+                    <p className="font-semibold text-ink text-sm">Account created successfully</p>
+                    <p className="text-xs text-muted mt-0.5">
                       {freeSuccess.resetEmailSent
                         ? 'A password setup email has been sent to the user.'
                         : 'Account created — password reset email could not be sent automatically.'}
                     </p>
                   </div>
                 </div>
-                <div className="rounded-xl border border-gray-100 divide-y divide-gray-50 text-sm">
+                <div className="rounded-xl border border-line divide-y divide-line text-sm">
                   {[
                     { label: 'Organisation', value: freeSuccess.orgName },
                     { label: 'Admin name', value: freeSuccess.adminName },
@@ -441,67 +433,65 @@ export default function AdminPage() {
                     { label: 'Plan', value: 'Complimentary (free)' },
                   ].map(({ label, value }) => (
                     <div key={label} className="flex justify-between px-4 py-3 gap-4">
-                      <span className="text-gray-500 font-medium flex-shrink-0">{label}</span>
-                      <span className="text-gray-900 font-semibold text-right">{value}</span>
+                      <span className="text-muted font-medium flex-shrink-0">{label}</span>
+                      <span className="text-text font-semibold text-right min-w-0 break-words">{value}</span>
                     </div>
                   ))}
                 </div>
                 <button onClick={closeFreeModal}
-                  className="w-full py-3 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90"
-                  style={{background:'linear-gradient(135deg,#155230,#1a6b3e)'}}>
+                  className="btn btn-primary w-full">
                   Done
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleCreateFree} className="p-6 space-y-4">
-                {freeError && <div className="rounded-xl p-3 text-sm text-red-700 bg-red-50">{freeError}</div>}
+              <form onSubmit={handleCreateFree} className="p-5 sm:p-6 space-y-4">
+                {freeError && <div className="rounded-lg p-3 text-sm text-danger bg-danger-bg border border-danger-line">{freeError}</div>}
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">Organisation name</label>
+                  <label className="label">Organisation name</label>
                   <input type="text" required placeholder="e.g. Westshire County Golf Union"
                     value={freeForm.orgName}
                     onChange={e => setFreeForm(prev => ({ ...prev, orgName: e.target.value }))}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-700" />
+                    className="input" />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">Admin name</label>
+                  <label className="label">Admin name</label>
                   <input type="text" required placeholder="e.g. Jane Smith"
                     value={freeForm.adminName}
                     onChange={e => setFreeForm(prev => ({ ...prev, adminName: e.target.value }))}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-700" />
+                    className="input" />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">Email address</label>
+                  <label className="label">Email address</label>
                   <input type="email" required placeholder="jane@example.com"
                     value={freeForm.email}
                     onChange={e => setFreeForm(prev => ({ ...prev, email: e.target.value }))}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-700" />
+                    className="input" />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">Account type</label>
+                  <label className="label">Account type</label>
                   <select required value={freeForm.accountType}
                     onChange={e => setFreeForm(prev => ({ ...prev, accountType: e.target.value }))}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-green-700">
+                    className="input">
                     <option value="county_union">County Union</option>
                     <option value="golf_club">Golf Club</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">Governing body</label>
+                  <label className="label">Governing body</label>
                   <select required value={freeForm.governingBody}
                     onChange={e => setFreeForm(prev => ({ ...prev, governingBody: e.target.value }))}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-green-700">
+                    className="input">
                     <option value="">Select governing body</option>
                     {GOVERNING_BODIES.map(gb => <option key={gb} value={gb}>{gb}</option>)}
                   </select>
                 </div>
                 <div className="flex gap-3 pt-2">
                   <button type="button" onClick={closeFreeModal}
-                    className="flex-1 py-3 rounded-xl text-sm font-semibold border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors">
+                    className="btn btn-secondary flex-1">
                     Cancel
                   </button>
                   <button type="submit" disabled={creatingFree}
-                    className="flex-1 py-3 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90 disabled:opacity-60"
-                    style={{background:'linear-gradient(135deg,#155230,#1a6b3e)'}}>
+                    className="btn btn-primary flex-1">
                     {creatingFree ? 'Creating…' : 'Create free account'}
                   </button>
                 </div>
@@ -513,19 +503,18 @@ export default function AdminPage() {
 
       {/* Create county modal */}
       {showCreate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-6"
-          style={{background:'rgba(0,0,0,0.5)'}}>
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b border-gray-100 flex items-center justify-between">
-              <h2 className="font-black text-gray-900 text-lg">Create county account</h2>
-              <button onClick={() => setShowCreate(false)} className="text-gray-400 hover:text-gray-600">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/50">
+          <div className="bg-white rounded-2xl shadow-pop w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div className="p-5 sm:p-6 border-b border-line flex items-center justify-between gap-4">
+              <h2 className="font-semibold tracking-tight text-text text-lg">Create county account</h2>
+              <button onClick={() => setShowCreate(false)} className="-mr-2 w-11 h-11 inline-flex items-center justify-center rounded-lg text-muted hover:text-ink hover:bg-warm transition-colors flex-shrink-0">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
-            <form onSubmit={handleCreate} className="p-6 space-y-4">
-              {createError && <div className="rounded-xl p-3 text-sm text-red-700 bg-red-50">{createError}</div>}
+            <form onSubmit={handleCreate} className="p-5 sm:p-6 space-y-4">
+              {createError && <div className="rounded-lg p-3 text-sm text-danger bg-danger-bg border border-danger-line">{createError}</div>}
               {[
                 { label: 'County union name', name: 'countyUnionName', type: 'text', placeholder: 'e.g. Westshire County Golf Union' },
                 { label: 'Secretary full name', name: 'secretaryName', type: 'text', placeholder: 'e.g. Jane Smith' },
@@ -534,38 +523,37 @@ export default function AdminPage() {
                 { label: 'Password', name: 'password', type: 'password', placeholder: 'Min. 10 characters' },
               ].map(({ label, name, type, placeholder }) => (
                 <div key={name}>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">{label}</label>
+                  <label className="label">{label}</label>
                   <input type={type} required placeholder={placeholder} minLength={name === 'password' ? 10 : undefined}
                     value={createForm[name as keyof typeof createForm]}
                     onChange={e => setCreateForm(prev => ({ ...prev, [name]: e.target.value }))}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-700" />
+                    className="input" />
                 </div>
               ))}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Governing body</label>
+                <label className="label">Governing body</label>
                 <select required value={createForm.governingBody}
                   onChange={e => setCreateForm(prev => ({ ...prev, governingBody: e.target.value }))}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-green-700">
+                  className="input">
                   <option value="">Select governing body</option>
                   {GOVERNING_BODIES.map(gb => <option key={gb} value={gb}>{gb}</option>)}
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Plan</label>
+                <label className="label">Plan</label>
                 <select value={createForm.plan}
                   onChange={e => setCreateForm(prev => ({ ...prev, plan: e.target.value }))}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-green-700">
+                  className="input">
                   {PLANS.map(p => <option key={p} value={p} className="capitalize">{p}</option>)}
                 </select>
               </div>
               <div className="flex gap-3 pt-2">
                 <button type="button" onClick={() => setShowCreate(false)}
-                  className="flex-1 py-3 rounded-xl text-sm font-semibold border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors">
+                  className="btn btn-secondary flex-1">
                   Cancel
                 </button>
                 <button type="submit" disabled={creating}
-                  className="flex-1 py-3 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90 disabled:opacity-60"
-                  style={{background:'linear-gradient(135deg,#155230,#1a6b3e)'}}>
+                  className="btn btn-primary flex-1">
                   {creating ? 'Creating…' : 'Create account'}
                 </button>
               </div>
@@ -576,25 +564,24 @@ export default function AdminPage() {
 
       {/* Delete confirmation modal */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-6"
-          style={{background:'rgba(0,0,0,0.5)'}}>
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-8 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-red-50 flex items-center justify-center mx-auto mb-4">
-              <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/50">
+          <div className="bg-white rounded-2xl shadow-pop w-full max-w-sm p-6 sm:p-8 text-center">
+            <div className="w-12 h-12 rounded-xl bg-danger-bg flex items-center justify-center mx-auto mb-4">
+              <svg className="w-6 h-6 text-danger" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
             </div>
-            <h3 className="font-black text-gray-900 text-lg mb-2">Delete account?</h3>
-            <p className="text-gray-500 text-sm mb-6">
+            <h3 className="font-semibold tracking-tight text-text text-lg mb-2">Delete account?</h3>
+            <p className="text-muted text-sm mb-6">
               This will permanently delete <strong>{deleteTarget.county_union_name}</strong> and remove their Supabase Auth user. This cannot be undone.
             </p>
             <div className="flex gap-3">
               <button onClick={() => setDeleteTarget(null)}
-                className="flex-1 py-3 rounded-xl text-sm font-semibold border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors">
+                className="btn btn-secondary flex-1">
                 Cancel
               </button>
               <button onClick={handleDelete} disabled={deleting}
-                className="flex-1 py-3 rounded-xl text-sm font-bold text-white bg-red-600 hover:bg-red-700 transition-colors disabled:opacity-60">
+                className="btn flex-1 bg-danger border-danger text-white hover:opacity-90">
                 {deleting ? 'Deleting…' : 'Delete'}
               </button>
             </div>

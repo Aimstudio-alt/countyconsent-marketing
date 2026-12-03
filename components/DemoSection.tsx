@@ -1,21 +1,22 @@
+import { Brand } from "./Brand";
+
 export default function DemoSection() {
   return (
-    <section className="py-24" style={{ background: "#f7f5ee" }}>
-      <div className="max-w-6xl mx-auto px-6">
+    <section className="section">
+      <div className="container-cc">
 
-        <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase mb-6 border"
-            style={{ background: "#edf7f2", borderColor: "#a7d9bc", color: "#155230" }}>
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse inline-block" />
+        <div className="text-center mb-12 md:mb-14">
+          <div className="eyebrow mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-ink animate-pulse inline-block" />
             Interactive demo
           </div>
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-5" style={{ color: "#0a2818" }}>
+          <h2 className="heading-lg mb-5">
             See it in action —{" "}
-            <span style={{ background: "linear-gradient(135deg,#155230,#228450,#c9921c)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+            <span className="text-muted">
               try it yourself
             </span>
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="lede max-w-2xl mx-auto">
             Walk through the full consent workflow in our interactive demo. No sign-up needed — fictional data, real experience.
           </p>
         </div>
@@ -24,91 +25,80 @@ export default function DemoSection() {
         <div className="relative max-w-4xl mx-auto">
 
           {/* Browser chrome */}
-          <div className="rounded-2xl overflow-hidden shadow-2xl border border-slate-200" style={{ background: "#f1f5f9" }}>
+          <div className="rounded-2xl overflow-hidden shadow-pop border border-line bg-surface">
 
             {/* Browser toolbar */}
-            <div className="flex items-center gap-2 px-4 py-3 border-b border-slate-200 bg-white">
-              <div className="flex items-center gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-red-400" />
-                <div className="w-3 h-3 rounded-full bg-amber-400" />
-                <div className="w-3 h-3 rounded-full bg-green-400" />
+            <div className="flex items-center gap-2 px-4 py-3 border-b border-line bg-warm">
+              <div className="flex items-center gap-1.5 flex-shrink-0">
+                <div className="w-3 h-3 rounded-full bg-line-strong" />
+                <div className="w-3 h-3 rounded-full bg-line-strong" />
+                <div className="w-3 h-3 rounded-full bg-line-strong" />
               </div>
-              <div className="flex-1 mx-3">
-                <div className="bg-slate-100 rounded-lg px-3 py-1.5 text-xs text-slate-500 font-mono">
+              <div className="flex-1 min-w-0 mx-1 sm:mx-3">
+                <div className="bg-surface border border-line rounded-lg px-3 py-1.5 text-xs text-muted font-mono truncate">
                   countyconsent.co.uk/demo
                 </div>
               </div>
             </div>
 
             {/* Demo banner inside */}
-            <div className="text-center py-1.5 text-xs font-semibold" style={{ background: "#155230", color: "#bbf7d0" }}>
+            <div className="text-center py-1.5 px-3 text-xs font-semibold bg-ink text-on-ink">
               This is a demo — no real data is stored
             </div>
 
             {/* App nav preview */}
-            <div className="h-14 flex items-center justify-between px-6" style={{ background: "#052e16" }}>
-              <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "#155230" }}>
-                  <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944z" clipRule="evenodd" />
-                  </svg>
-                </div>
-                <span className="font-bold text-white text-sm">CountyConsent</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-green-300 text-xs hidden sm:block">Westshire County Golf Union</span>
-                <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ background: "#155230" }}>WC</div>
+            <div className="h-14 flex items-center justify-between gap-3 px-4 sm:px-6 bg-surface border-b border-line">
+              <Brand size={28} textClassName="text-sm" />
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-muted text-xs hidden sm:block truncate">Westshire County Golf Union</span>
+                <div className="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold bg-ink text-on-ink flex-shrink-0">WC</div>
               </div>
             </div>
 
             {/* Dashboard preview */}
-            <div className="p-6" style={{ background: "#f8fafc" }}>
+            <div className="p-4 sm:p-6 bg-warm">
               {/* Stats row */}
-              <div className="grid grid-cols-4 gap-3 mb-4">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
                 {[
-                  { label: "Contacts Confirmed", value: "5", color: "text-blue-700" },
-                  { label: "Total Golfers", value: "6", color: "text-green-700" },
-                  { label: "Consents Received", value: "4", color: "text-emerald-700" },
-                  { label: "Medical Alerts", value: "1", color: "text-red-700" },
+                  { label: "Contacts Confirmed", value: "5", color: "text-ink" },
+                  { label: "Total Golfers", value: "6", color: "text-ink" },
+                  { label: "Consents Received", value: "4", color: "text-ink" },
+                  { label: "Medical Alerts", value: "1", color: "text-danger" },
                 ].map(({ label, value, color }) => (
-                  <div key={label} className="bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
-                    <div className={`text-xl font-black ${color}`}>{value}</div>
-                    <div className="text-slate-500 text-[10px] font-semibold uppercase tracking-wide mt-0.5 leading-tight">{label}</div>
+                  <div key={label} className="card p-3">
+                    <div className={`font-display tabular-nums text-xl font-semibold ${color}`}>{value}</div>
+                    <div className="text-muted text-[10px] font-semibold uppercase tracking-wide mt-0.5 leading-tight">{label}</div>
                   </div>
                 ))}
               </div>
               {/* Register summary preview */}
-              <div className="bg-white rounded-xl border border-slate-200 border-l-4 border-l-green-400 shadow-sm p-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full border-2 border-green-400 flex items-center justify-center text-[10px] font-black text-slate-700 flex-shrink-0">67%</div>
+              <div className="card p-4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full border-2 border-ink flex items-center justify-center text-[10px] font-bold text-ink flex-shrink-0">67%</div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-slate-900 text-sm">Junior Register</span>
-                    <span className="text-[10px] font-bold text-red-700 bg-red-50 border border-red-200 px-1.5 py-0.5 rounded-full">1 MED</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-text text-sm">Junior Register</span>
+                    <span className="text-[10px] font-bold text-danger bg-danger-bg border border-danger-line px-1.5 py-0.5 rounded-full">1 MED</span>
                   </div>
-                  <span className="text-slate-500 text-xs">6 golfers · 5 contacts confirmed</span>
+                  <span className="text-muted text-xs">6 golfers · 5 contacts confirmed</span>
                 </div>
                 <div className="hidden sm:flex items-center gap-1.5 text-xs">
-                  <span className="bg-green-50 text-green-700 border border-green-200 font-bold px-2 py-1 rounded-lg">4 received</span>
-                  <span className="bg-amber-50 text-amber-700 border border-amber-200 font-bold px-2 py-1 rounded-lg">2 pending</span>
+                  <span className="bg-warm text-ink border border-line font-semibold px-2 py-1 rounded-lg">4 received</span>
+                  <span className="bg-warning-bg text-warning border border-warning-line font-semibold px-2 py-1 rounded-lg">2 pending</span>
                 </div>
               </div>
               <div className="mt-3 text-center">
-                <span className="text-xs text-slate-400 italic">Click through 7 screens of the real workflow →</span>
+                <span className="text-xs text-subtle italic">Click through 7 screens of the real workflow →</span>
               </div>
             </div>
-          </div>
 
-          {/* Overlay CTA */}
-          <div className="absolute inset-0 flex items-center justify-center rounded-2xl"
-            style={{ background: "linear-gradient(to bottom, transparent 40%, rgba(5,46,22,0.85) 100%)" }}>
-            <div className="absolute bottom-8 left-0 right-0 flex flex-col items-center gap-4">
-              <p className="text-white font-semibold text-sm opacity-90">
+            {/* CTA */}
+            <div className="flex flex-col items-center gap-4 px-4 py-6 sm:py-8 bg-surface border-t border-line text-center">
+              <p className="text-muted font-medium text-sm">
                 Interactive · 7 screens · No sign-up required
               </p>
               <a href="/demo"
-                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-bold text-base shadow-xl hover:opacity-95 transition-all hover:-translate-y-0.5"
-                style={{ background: "linear-gradient(135deg, #b07c12, #e0aa30)", color: "white" }}>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                className="btn btn-primary btn-lg w-full sm:w-auto">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -119,7 +109,7 @@ export default function DemoSection() {
         </div>
 
         {/* Feature bullets below */}
-        <div className="flex flex-wrap justify-center gap-6 mt-12">
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 mt-12">
           {[
             "Build your golfer register",
             "Confirm contact details",
@@ -128,9 +118,8 @@ export default function DemoSection() {
             "Everything on the golfer's record",
             "Print medical summary",
           ].map((f) => (
-            <div key={f} className="flex items-center gap-2 text-sm font-medium" style={{ color: "#374151" }}>
-              <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
-                style={{ background: "#155230" }}>✓</span>
+            <div key={f} className="flex items-center gap-2 text-sm font-medium text-body">
+              <span className="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold bg-ink text-on-ink flex-shrink-0">✓</span>
               {f}
             </div>
           ))}
