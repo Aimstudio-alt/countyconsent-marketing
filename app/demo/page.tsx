@@ -58,7 +58,7 @@ const SCREENS = [
   { id: 7, label: "Medical Summary" },
 ];
 
-function hintFor(screen: number, imported: boolean): string {
+function hintFor(screen: number, imported: boolean, tripCreated: boolean): string {
   const hints: Record<number, string> = {
     1: imported
       ? 'Step 1 of 7: Register built. Click "Next: Contact Details" to continue.'
@@ -67,8 +67,10 @@ function hintFor(screen: number, imported: boolean): string {
     3: 'Step 3 of 7: Send to one parent, or to everyone confirmed at once.',
     4: 'Step 4 of 7: Click "Simulate parent submitting" to complete the form.',
     5: 'Step 5 of 7: This is the golfer record.',
-    6: 'Step 6 of 7: Click "Create trip" to see this optional step, or skip ahead.',
-    7: 'Step 7 of 7: Click "Print medical summary" to see the printable version.',
+    6: 'Step 6 of 7: Click "Create trip" to see this optional step. The medical summary in step 7 is printed from a trip.',
+    7: tripCreated
+      ? 'Step 7 of 7: Click "Print medical summary" to see the printable version.'
+      : "Step 7 of 7: The medical summary is on a trip's page. Go back to Trips and create one to see it.",
   };
   return hints[screen];
 }
@@ -731,21 +733,40 @@ function Screen6({ tripCreated, addedIds, golfers, onCreateTrip, onAddGolfer }: 
   );
 }
 
-// ── Screen 7: Medical summary — for a trip, or for the club ──────────────────
+// ── Screen 7: Medical summary, printed from the trip page ────────────────────
+// The app has a medical summary per trip only (/dashboard/trips/[id]/medical-summary),
+// so the demo shows it on the trip and explains where it is if no trip was made.
 
-function Screen7({ golfers, scope, orgName, onPrint }: { golfers: Golfer[]; scope: "club" | "trip"; orgName: string; onPrint: () => void }) {
+function Screen7({ golfers, tripCreated, onPrint, onGoToTrips }: { golfers: Golfer[]; tripCreated: boolean; onPrint: () => void; onGoToTrips: () => void }) {
   const withMedical = golfers.filter(g => g.medical);
+
+  if (!tripCreated) {
+    return (
+      <div className="space-y-6">
+        <Breadcrumb items={["Trips", "Medical Summary"]} />
+        <div className="card p-5 sm:p-6 space-y-4">
+          <h1 className="text-xl font-semibold text-text tracking-tight">Medical summary</h1>
+          <p className="text-sm text-body">
+            The medical summary is printed from a trip&apos;s page: every golfer on the trip listed, medical alerts highlighted. You skipped creating a trip, so there isn&apos;t one to show yet.
+          </p>
+          <button onClick={onGoToTrips} className="btn btn-primary">
+            Go back to Trips
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
-      <Breadcrumb items={["Golfers", "Medical Summary"]} />
+      <Breadcrumb items={["Trips", TRIP_NAME, "Medical Summary"]} />
 
       <div className="card p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4 border-b border-line pb-5 mb-5">
           <div className="min-w-0">
             <h1 className="text-xl font-semibold text-text tracking-tight">Medical summary</h1>
             <p className="text-muted text-sm mt-0.5">
-              {scope === "trip" ? `${TRIP_NAME} · ${TRIP_VENUE}` : `Whole club register: ${orgName}`}
+              {`${TRIP_NAME} · ${TRIP_VENUE}`}
             </p>
           </div>
           <div className="icon-tile">
@@ -764,7 +785,7 @@ function Screen7({ golfers, scope, orgName, onPrint }: { golfers: Golfer[]; scop
             <p className="text-xs font-semibold text-muted uppercase tracking-wide mt-0.5">Medical alerts</p>
           </div>
         </div>
-        <ClickHint label="One summary for the team manager to carry, for a trip or the whole club. Print it.">
+        <ClickHint label="One summary for the team manager to carry on the trip. Print it.">
           <button onClick={onPrint}
             className="btn btn-primary w-full">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
@@ -774,11 +795,11 @@ function Screen7({ golfers, scope, orgName, onPrint }: { golfers: Golfer[]; scop
       </div>
 
       <p className="text-sm text-body bg-surface border border-line rounded-xl px-4 py-3">
-        This works the same way for a trip or the whole club register: every golfer listed, medical alerts highlighted.
+        You&apos;ll find this on the trip&apos;s page: every golfer on the trip listed, medical alerts highlighted.
       </p>
 
       <div className="space-y-3">
-        <h2 className="eyebrow">All golfers</h2>
+        <h2 className="eyebrow">Golfers on this trip</h2>
         {golfers.map(g => (
           <div key={g.id} className={`rounded-xl p-4 sm:p-5 space-y-2 border ${g.medical ? "bg-danger-bg border-danger-line" : "bg-surface border-line shadow-card"}`}>
             <div className="flex items-center gap-3">
@@ -833,10 +854,9 @@ function Screen7({ golfers, scope, orgName, onPrint }: { golfers: Golfer[]; scop
 
 // ── Print preview modal ───────────────────────────────────────────────────────
 
-function PrintPreviewModal({ golfers, orgName, scope, onClose }: {
+function PrintPreviewModal({ golfers, orgName, onClose }: {
   golfers: Golfer[];
   orgName: string;
-  scope: "club" | "trip";
   onClose: () => void;
 }) {
   const withMedical = golfers.filter(g => g.medical);
@@ -865,8 +885,8 @@ function PrintPreviewModal({ golfers, orgName, scope, onClose }: {
               <p className="text-sm">Medical & Emergency Contact Summary</p>
             </div>
             <div className="text-right text-sm">
-              <p>{scope === "trip" ? `${TRIP_NAME}` : "Whole club register"}</p>
-              {scope === "trip" && <p>{TRIP_VENUE}</p>}
+              <p>{TRIP_NAME}</p>
+              <p>{TRIP_VENUE}</p>
               <p>Printed {today}</p>
             </div>
           </div>
@@ -1013,7 +1033,7 @@ export default function DemoPage() {
               <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
             </svg>
             <p className="text-sm font-semibold text-ink leading-snug">
-              {hintFor(screen, imported)}
+              {hintFor(screen, imported, tripCreated)}
             </p>
           </div>
         </div>
@@ -1093,10 +1113,10 @@ export default function DemoPage() {
           )}
           {screen === 7 && (
             <Screen7
-              golfers={golfers}
-              scope={tripCreated ? "trip" : "club"}
-              orgName={orgName}
+              golfers={golfers.filter(g => addedToTripIds.has(g.id))}
+              tripCreated={tripCreated}
               onPrint={() => setPrintOpen(true)}
+              onGoToTrips={() => navigate(6)}
             />
           )}
 
@@ -1157,9 +1177,8 @@ export default function DemoPage() {
 
       {printOpen && (
         <PrintPreviewModal
-          golfers={golfers}
+          golfers={golfers.filter(g => addedToTripIds.has(g.id))}
           orgName={orgName}
-          scope={tripCreated ? "trip" : "club"}
           onClose={() => setPrintOpen(false)}
         />
       )}
