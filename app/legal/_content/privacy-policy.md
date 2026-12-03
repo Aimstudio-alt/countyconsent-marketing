@@ -30,6 +30,7 @@ Depending on how you use the Service, we may collect:
 - **Account data:** name, email address, organisation/club name, role, password (stored hashed).
 - **Contact data:** information you provide when you email us or fill in a form.
 - **Consent records:** where you are a parent/guardian, the consent responses and contact details you submit in relation to a junior golfer.
+- When a consent form is signed or updated, we record the date, time, IP address and device type, to keep a reliable record of who gave consent.
 - **Billing data:** for paying organisations, subscription and payment information (payments are processed by Stripe — we do not store full card details).
 - **Technical data:** IP address, browser type, device information, and usage data collected via cookies and similar technologies (see our Cookie Policy).
 
