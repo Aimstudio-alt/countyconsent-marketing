@@ -32,14 +32,14 @@ const faqs = [
 function FAQItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false)
   return (
-    <div className="border-b border-gray-100 last:border-0">
+    <div className="border-b border-line last:border-0">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full text-left py-5 flex items-center justify-between gap-4 hover:text-green-700 transition-colors"
+        className="group w-full text-left py-5 min-h-[44px] flex items-center justify-between gap-4"
       >
-        <span className="font-semibold text-gray-900 text-base">{q}</span>
+        <span className="font-semibold text-text text-base min-w-0 group-hover:underline underline-offset-4">{q}</span>
         <svg
-          className={`w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          className={`w-5 h-5 text-muted flex-shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -49,7 +49,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
       </button>
       {open && (
         <div className="pb-5 -mt-1">
-          <p className="text-gray-600 leading-relaxed">{a}</p>
+          <p className="text-body leading-relaxed">{a}</p>
         </div>
       )}
     </div>
@@ -58,18 +58,18 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 
 export default function FAQ() {
   return (
-    <section id="faq" className="py-20 bg-white">
-      <div className="max-w-3xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <div className="inline-block text-xs font-semibold tracking-widest uppercase text-green-700 bg-green-50 px-3 py-1.5 rounded-full mb-4">
+    <section id="faq" className="section">
+      <div className="container-cc max-w-3xl">
+        <div className="text-center mb-10 md:mb-12">
+          <div className="eyebrow mb-5">
             FAQ
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+          <h2 className="heading-lg">
             Questions answered
           </h2>
         </div>
 
-        <div className="bg-gray-50 rounded-2xl px-6 md:px-8">
+        <div className="card px-5 md:px-8">
           {faqs.map((faq) => (
             <FAQItem key={faq.q} q={faq.q} a={faq.a} />
           ))}

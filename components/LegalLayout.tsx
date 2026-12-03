@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React from 'react'
+import { Brand } from '@/components/Brand'
 
 /**
  * Shared layout for the public /legal hub on the marketing site.
@@ -14,10 +15,8 @@ import React from 'react'
  * legal documents: h1/h2/h3, paragraphs, pipe tables, bullet lists, bold,
  * italic and links.
  *
- * Brand green: #216048.
+ * Colours come from the theme tokens in app/globals.css.
  */
-
-const BRAND = '#216048'
 
 const NAV: { href: string; label: string }[] = [
   { href: '/legal/privacy', label: 'Privacy Policy' },
@@ -46,7 +45,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
     if (m.index > last) nodes.push(text.slice(last, m.index))
     if (m[2] !== undefined) {
       nodes.push(
-        <strong key={`${keyPrefix}-b${i}`} className="font-semibold" style={{ color: '#0f1a10' }}>
+        <strong key={`${keyPrefix}-b${i}`} className="font-semibold text-ink">
           {m[2]}
         </strong>
       )
@@ -59,8 +58,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
           <Link
             key={`${keyPrefix}-l${i}`}
             href={href}
-            className="font-medium underline underline-offset-2"
-            style={{ color: BRAND }}
+            className="font-medium text-ink underline underline-offset-2 hover:text-ink-hover break-words"
           >
             {m[4]}
           </Link>
@@ -70,8 +68,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
             href={href}
             target="_blank"
             rel="noreferrer"
-            className="font-medium underline underline-offset-2"
-            style={{ color: BRAND }}
+            className="font-medium text-ink underline underline-offset-2 hover:text-ink-hover break-words"
           >
             {m[4]}
           </a>
@@ -116,7 +113,7 @@ function renderMarkdown(md: string): React.ReactNode[] {
       const content = renderInline(h[2].trim(), `h${key}`)
       if (level === 1) {
         blocks.push(
-          <h1 key={key++} className="text-3xl md:text-4xl font-bold tracking-tight mb-6" style={{ color: BRAND }}>
+          <h1 key={key++} className="heading-lg text-3xl md:text-4xl mb-6 text-ink">
             {content}
           </h1>
         )
@@ -124,15 +121,14 @@ function renderMarkdown(md: string): React.ReactNode[] {
         blocks.push(
           <h2
             key={key++}
-            className="text-xl font-semibold mt-10 mb-3 pb-2 border-b"
-            style={{ color: '#0f1a10', borderColor: '#e5e7eb' }}
+            className="text-xl font-semibold tracking-tight mt-10 mb-3 pb-2 border-b border-line text-ink"
           >
             {content}
           </h2>
         )
       } else {
         blocks.push(
-          <h3 key={key++} className="text-lg font-semibold mt-6 mb-2" style={{ color: '#0f1a10' }}>
+          <h3 key={key++} className="text-lg font-semibold mt-6 mb-2 text-ink">
             {content}
           </h3>
         )
@@ -151,15 +147,14 @@ function renderMarkdown(md: string): React.ReactNode[] {
         i++
       }
       blocks.push(
-        <div key={key++} className="my-6 overflow-x-auto">
+        <div key={key++} className="my-6 overflow-x-auto rounded-lg border border-line">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr>
                 {header.map((cell, c) => (
                   <th
                     key={c}
-                    className="border px-3 py-2 text-left font-semibold align-top"
-                    style={{ borderColor: '#e5e7eb', background: '#f7f5ee', color: '#0f1a10' }}
+                    className="border-b border-r last:border-r-0 border-line bg-warm px-3 py-2 text-left font-semibold align-top text-ink"
                   >
                     {renderInline(cell, `th${key}-${c}`)}
                   </th>
@@ -172,8 +167,7 @@ function renderMarkdown(md: string): React.ReactNode[] {
                   {row.map((cell, c) => (
                     <td
                       key={c}
-                      className="border px-3 py-2 align-top"
-                      style={{ borderColor: '#e5e7eb', color: '#374151' }}
+                      className="border-b border-r last:border-r-0 border-line px-3 py-2 align-top text-body"
                     >
                       {renderInline(cell, `td${key}-${r}-${c}`)}
                     </td>
@@ -195,7 +189,7 @@ function renderMarkdown(md: string): React.ReactNode[] {
         i++
       }
       blocks.push(
-        <ul key={key++} className="my-4 list-disc space-y-2 pl-6 leading-relaxed" style={{ color: '#374151' }}>
+        <ul key={key++} className="my-4 list-disc space-y-2 pl-6 leading-relaxed text-body marker:text-subtle">
           {items.map((it, idx) => (
             <li key={idx}>{renderInline(it, `li${key}-${idx}`)}</li>
           ))}
@@ -217,7 +211,7 @@ function renderMarkdown(md: string): React.ReactNode[] {
       i++
     }
     blocks.push(
-      <p key={key++} className="my-4 leading-relaxed" style={{ color: '#374151' }}>
+      <p key={key++} className="my-4 leading-relaxed text-body">
         {renderInline(para.join(' '), `p${key}`)}
       </p>
     )
@@ -231,24 +225,23 @@ export default function LegalLayout({ title, content }: { title: string; content
   const rendered = React.useMemo(() => renderMarkdown(content), [content])
 
   return (
-    <main className="flex-1" style={{ background: '#ffffff' }}>
+    <main className="flex-1 bg-surface">
       {/* Top bar */}
-      <header className="border-b" style={{ background: BRAND, borderColor: 'rgba(0,0,0,0.05)' }}>
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between text-white">
-          <Link href="/" className="flex items-center gap-2.5">
-            <img src="/logo.png" alt="CountyConsent" width={36} height={36} className="w-9 h-9 rounded-xl flex-shrink-0" />
-            <span className="font-bold text-base">CountyConsent</span>
+      <header className="bg-white border-b border-line">
+        <div className="container-cc h-16 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center flex-shrink-0">
+            <Brand size={32} />
           </Link>
-          <span className="text-sm" style={{ color: 'rgba(255,255,255,0.8)' }}>
+          <span className="text-sm text-muted min-w-0 truncate">
             Legal{title ? ` / ${title}` : ''}
           </span>
         </div>
       </header>
 
-      <div className="max-w-6xl mx-auto px-6 py-10 md:py-14 md:grid md:grid-cols-[240px_1fr] md:gap-12">
+      <div className="container-cc py-10 md:py-14 md:grid md:grid-cols-[240px_1fr] md:gap-12">
         {/* Sidebar nav */}
         <nav aria-label="Legal documents" className="mb-8 md:mb-0">
-          <p className="text-xs font-bold uppercase tracking-widest mb-3 px-1" style={{ color: '#9ca3af' }}>
+          <p className="eyebrow mb-3 px-1">
             Legal
           </p>
           <ul className="flex flex-col gap-1 md:sticky md:top-8">
@@ -259,12 +252,11 @@ export default function LegalLayout({ title, content }: { title: string; content
                   <Link
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className="block whitespace-nowrap rounded-xl px-3 py-2 text-sm transition-colors"
-                    style={
+                    className={`flex items-center min-h-[44px] md:min-h-0 whitespace-nowrap rounded-lg px-3 py-2 text-sm transition-colors ${
                       active
-                        ? { background: BRAND, color: 'white', fontWeight: 600 }
-                        : { color: '#4b5563' }
-                    }
+                        ? 'bg-warm text-ink font-semibold'
+                        : 'text-muted hover:text-ink hover:bg-warm'
+                    }`}
                   >
                     {item.label}
                   </Link>
@@ -275,7 +267,7 @@ export default function LegalLayout({ title, content }: { title: string; content
         </nav>
 
         {/* Document */}
-        <article className="min-w-0 max-w-3xl">{rendered}</article>
+        <article className="min-w-0 max-w-[68ch] text-[15px] md:text-base break-words">{rendered}</article>
       </div>
     </main>
   )

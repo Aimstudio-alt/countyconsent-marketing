@@ -42,17 +42,17 @@ export default function DemoForm() {
   }
 
   return (
-    <section id="demo" className="py-20 bg-gray-50">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-12 items-start">
-          <div className="md:pt-4">
-            <div className="inline-block text-xs font-semibold tracking-widest uppercase text-green-700 bg-green-50 px-3 py-1.5 rounded-full mb-6">
+    <section id="demo" className="section-alt">
+      <div className="container-cc">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-start">
+          <div className="md:pt-4 min-w-0">
+            <div className="eyebrow mb-5">
               Request a demo
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="heading-lg mb-5">
               See CountyConsent in action
             </h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-8">
+            <p className="lede mb-8">
               We&apos;ll show you exactly how CountyConsent works for your organisation — and answer any questions you have about safeguarding, data compliance, or implementation.
             </p>
 
@@ -63,8 +63,8 @@ export default function DemoForm() {
                 'What a SafeGolf-compliant setup looks like',
                 'Pricing and getting started',
               ].map((item) => (
-                <li key={item} className="flex items-center gap-3 text-gray-700">
-                  <svg className="w-4 h-4 text-green-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <li key={item} className="flex items-center gap-3 text-body">
+                  <svg className="w-4 h-4 text-ink flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
                   {item}
@@ -73,11 +73,11 @@ export default function DemoForm() {
             </ul>
           </div>
 
-          <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+          <div className="card p-5 sm:p-8 min-w-0">
             <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-1.5">
+                  <label htmlFor="firstName" className="label">
                     First name
                   </label>
                   <input
@@ -86,12 +86,12 @@ export default function DemoForm() {
                     type="text"
                     required
                     autoComplete="given-name"
-                    className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-gray-900 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent transition"
+                    className="input"
                     placeholder="John"
                   />
                 </div>
                 <div>
-                  <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-1.5">
+                  <label htmlFor="lastName" className="label">
                     Last name
                   </label>
                   <input
@@ -100,14 +100,14 @@ export default function DemoForm() {
                     type="text"
                     required
                     autoComplete="family-name"
-                    className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-gray-900 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent transition"
+                    className="input"
                     placeholder="Smith"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="organisation" className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label htmlFor="organisation" className="label">
                   Organisation name
                 </label>
                 <input
@@ -115,13 +115,13 @@ export default function DemoForm() {
                   name="organisation"
                   type="text"
                   required
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-gray-900 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent transition"
+                  className="input"
                   placeholder="e.g. Westshire County Golf Union or Ashgrove Golf Club"
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label htmlFor="email" className="label">
                   Email address
                 </label>
                 <input
@@ -130,13 +130,13 @@ export default function DemoForm() {
                   type="email"
                   required
                   autoComplete="email"
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-gray-900 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent transition"
+                  className="input"
                   placeholder="john@countyunion.co.uk"
                 />
               </div>
 
               <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label htmlFor="phone" className="label">
                   Phone number
                 </label>
                 <input
@@ -144,24 +144,24 @@ export default function DemoForm() {
                   name="phone"
                   type="tel"
                   autoComplete="tel"
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-gray-900 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent transition"
+                  className="input"
                   placeholder="07700 900000"
                 />
               </div>
 
               {error && (
-                <p className="text-red-600 text-sm bg-red-50 rounded-lg px-4 py-2.5">{error}</p>
+                <p className="text-danger text-sm bg-danger-bg border border-danger-line rounded-lg px-4 py-2.5">{error}</p>
               )}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 rounded-xl bg-green-700 text-white font-semibold text-base hover:bg-green-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                className="btn btn-primary btn-lg w-full"
               >
                 {loading ? 'Sending...' : 'Request my demo'}
               </button>
 
-              <p className="text-xs text-gray-400 text-center">
+              <p className="text-xs text-muted text-center">
                 We&apos;ll be in touch within one working day. No spam, ever.
               </p>
             </form>

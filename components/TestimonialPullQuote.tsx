@@ -1,26 +1,26 @@
 export default function TestimonialPullQuote() {
   return (
-    <section className="py-10 relative" style={{ background: '#f7f5ee' }}>
-      <div className="max-w-3xl mx-auto px-6 text-center">
+    <section className="py-12 md:py-14 bg-surface border-b border-line">
+      <div className="container-cc max-w-3xl text-center">
         <div className="relative">
-          <span className="absolute -top-4 left-0 text-7xl font-black leading-none select-none pointer-events-none"
-            style={{ color: '#a7d9bc', fontFamily: 'Georgia, serif' }}>
+          <span className="absolute -top-4 left-0 text-6xl md:text-7xl font-semibold leading-none select-none pointer-events-none text-line-strong"
+            style={{ fontFamily: 'Georgia, serif' }}>
             &ldquo;
           </span>
-          <p className="text-xl md:text-2xl font-bold italic px-8 leading-snug" style={{ color: '#0a2818' }}>
+          <p className="font-display text-xl md:text-2xl font-semibold italic px-6 sm:px-8 leading-snug text-text">
             Kevin transformed a simple idea into an outstanding safeguarding system, combining vision, expertise and dedication to deliver a solution that exceeded all our expectations.
           </p>
-          <span className="absolute -bottom-6 right-0 text-7xl font-black leading-none select-none pointer-events-none"
-            style={{ color: '#a7d9bc', fontFamily: 'Georgia, serif', lineHeight: 0 }}>
+          <span className="absolute -bottom-6 right-0 text-6xl md:text-7xl font-semibold leading-none select-none pointer-events-none text-line-strong"
+            style={{ fontFamily: 'Georgia, serif', lineHeight: 0 }}>
             &rdquo;
           </span>
         </div>
-        <div className="mt-8 flex items-center justify-center gap-2">
-          <div className="h-px w-8" style={{ background: '#a7d9bc' }} />
-          <span className="text-sm font-semibold" style={{ color: '#155230' }}>Paul Tinkler</span>
-          <span className="text-sm" style={{ color: '#9ca3af' }}>—</span>
-          <span className="text-sm" style={{ color: '#6b7280' }}>Junior Safeguarding Chair, Durham County Golf Union</span>
-          <div className="h-px w-8" style={{ background: '#a7d9bc' }} />
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+          <div className="h-px w-8 bg-line-strong hidden sm:block" />
+          <span className="text-sm font-semibold text-ink">Paul Tinkler</span>
+          <span className="text-sm text-subtle">—</span>
+          <span className="text-sm text-muted">Junior Safeguarding Chair, Durham County Golf Union</span>
+          <div className="h-px w-8 bg-line-strong hidden sm:block" />
         </div>
       </div>
     </section>

@@ -184,29 +184,29 @@ export async function POST(request: NextRequest) {
           to: email,
           subject: 'Welcome to CountyConsent',
           html: `
-            <div style="font-family: -apple-system, sans-serif; max-width: 560px; margin: 0 auto; color: #111827;">
-              <div style="background: #166534; padding: 24px; border-radius: 12px 12px 0 0;">
+            <div style="font-family: -apple-system, sans-serif; max-width: 560px; margin: 0 auto; color: #131313;">
+              <div style="background: #131313; padding: 24px; border-radius: 12px 12px 0 0;">
                 <h1 style="color: white; margin: 0; font-size: 20px; font-weight: 700;">CountyConsent</h1>
               </div>
-              <div style="background: #f9fafb; padding: 32px; border-radius: 0 0 12px 12px; border: 1px solid #e5e7eb; border-top: none;">
-                <h2 style="color: #111827; font-size: 22px; margin: 0 0 12px;">Welcome to CountyConsent${name ? `, ${name}` : ''}.</h2>
-                <p style="color: #4b5563; line-height: 1.6; margin: 0 0 16px;">
+              <div style="background: #f4f3ee; padding: 32px; border-radius: 0 0 12px 12px; border: 1px solid #e6e4dd; border-top: none;">
+                <h2 style="color: #131313; font-size: 22px; margin: 0 0 12px;">Welcome to CountyConsent${name ? `, ${name}` : ''}.</h2>
+                <p style="color: #3d3b36; line-height: 1.6; margin: 0 0 16px;">
                   Your <strong>${plan === 'annual' ? 'annual' : 'monthly'}</strong> subscription is now active.
                 </p>
-                <p style="color: #4b5563; line-height: 1.6; margin: 0 0 24px;">
+                <p style="color: #3d3b36; line-height: 1.6; margin: 0 0 24px;">
                   Use the email address and password you chose during signup to log in to your dashboard.
                   If you haven't yet, first confirm your email address using the link we sent you when you signed up.
                 </p>
                 <a href="${appLoginUrl}"
-                  style="display: inline-block; background: linear-gradient(135deg, #155230, #1a6b3e); color: white; text-decoration: none; font-weight: 600; font-size: 15px; padding: 14px 28px; border-radius: 10px; margin-bottom: 24px;">
+                  style="display: inline-block; background: #131313; color: white; text-decoration: none; font-weight: 600; font-size: 15px; padding: 14px 28px; border-radius: 10px; margin-bottom: 24px;">
                   Log in to your dashboard &rarr;
                 </a>
-                <p style="color: #6b7280; font-size: 13px; line-height: 1.5; margin: 0 0 24px;">
+                <p style="color: #6c6960; font-size: 13px; line-height: 1.5; margin: 0 0 24px;">
                   If the button above doesn't work, copy and paste this link into your browser:<br />
-                  <a href="${appLoginUrl}" style="color: #166534;">${appLoginUrl}</a>
+                  <a href="${appLoginUrl}" style="color: #131313;">${appLoginUrl}</a>
                 </p>
-                <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;" />
-                <p style="color: #9ca3af; font-size: 13px; margin: 0;">
+                <hr style="border: none; border-top: 1px solid #e6e4dd; margin: 24px 0;" />
+                <p style="color: #8e8a80; font-size: 13px; margin: 0;">
                   CountyConsent — GDPR-compliant digital consent for county golf unions
                 </p>
               </div>
@@ -271,11 +271,11 @@ export async function POST(request: NextRequest) {
           subject: 'Your CountyConsent subscription has been cancelled',
           html: `
             <div style="font-family: -apple-system, sans-serif; max-width: 560px; margin: 0 auto;">
-              <h2 style="color: #111827;">Your subscription has been cancelled</h2>
-              <p style="color: #4b5563; line-height: 1.6;">
+              <h2 style="color: #131313;">Your subscription has been cancelled</h2>
+              <p style="color: #3d3b36; line-height: 1.6;">
                 Your CountyConsent subscription has been cancelled. You'll retain access until the end of your current billing period.
               </p>
-              <p style="color: #4b5563; line-height: 1.6;">
+              <p style="color: #3d3b36; line-height: 1.6;">
                 If you cancelled by mistake or would like to resubscribe, reply to this email and we'll sort it for you.
               </p>
             </div>
@@ -301,11 +301,11 @@ export async function POST(request: NextRequest) {
             subject: 'Action required: CountyConsent payment failed',
             html: `
               <div style="font-family: -apple-system, sans-serif; max-width: 560px; margin: 0 auto;">
-                <h2 style="color: #111827;">Payment failed</h2>
-                <p style="color: #4b5563; line-height: 1.6;">
+                <h2 style="color: #131313;">Payment failed</h2>
+                <p style="color: #3d3b36; line-height: 1.6;">
                   We weren't able to process your latest CountyConsent payment. Please update your payment details to keep your account active.
                 </p>
-                <p style="color: #4b5563; line-height: 1.6;">
+                <p style="color: #3d3b36; line-height: 1.6;">
                   Reply to this email if you need any help.
                 </p>
               </div>

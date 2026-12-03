@@ -4,6 +4,7 @@ import { useState, Suspense } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { MONTHLY_PRICE } from '@/lib/pricing'
+import { Brand } from '@/components/Brand'
 
 const GOVERNING_BODIES = [
   'England Golf',
@@ -96,49 +97,45 @@ function SignupForm() {
     }
   }
 
-  const inputClass =
-    'w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-none focus:ring-2 transition-all'
-  const ringStyle = { '--tw-ring-color': '#155230' } as React.CSSProperties
+  const inputClass = 'input'
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: '#f7f5ee' }}>
+    <div className="min-h-screen flex flex-col bg-warm">
       {/* Header */}
-      <header className="bg-white border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center">
-          <Link href="/" className="flex items-center gap-2.5">
-            <img src="/logo.png" alt="CountyConsent" width={32} height={32} className="w-8 h-8 rounded-xl flex-shrink-0" />
-            <span className="font-bold text-gray-900 text-base">CountyConsent</span>
+      <header className="bg-white border-b border-line">
+        <div className="container-cc h-16 flex items-center">
+          <Link href="/" className="flex items-center">
+            <Brand size={32} />
           </Link>
         </div>
       </header>
 
       {/* Main */}
-      <main className="flex-1 flex items-center justify-center px-6 py-16">
+      <main className="flex-1 flex items-center justify-center px-4 sm:px-6 py-12 sm:py-16">
         <div className="w-full max-w-lg">
 
           {invoiceRequested ? (
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center">
+            <div className="card rounded-2xl p-6 sm:p-8 text-center">
               <div
-                className="w-14 h-14 rounded-2xl mx-auto mb-5 flex items-center justify-center"
-                style={{ background: 'linear-gradient(135deg,#155230,#1a6b3e)' }}
+                className="w-14 h-14 rounded-xl mx-auto mb-5 flex items-center justify-center bg-ink"
               >
-                <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-7 h-7 text-on-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h1 className="text-2xl font-black tracking-tight mb-3" style={{ color: '#0a2818' }}>
+              <h1 className="text-2xl font-semibold tracking-tight mb-3 text-text">
                 Invoice request received
               </h1>
-              <p className="text-gray-600 text-sm leading-relaxed mb-3">
+              <p className="text-body text-sm leading-relaxed mb-3">
                 Thanks — we&apos;ve received your request and will email an invoice to{' '}
                 <strong>{form.email}</strong>.
               </p>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-body text-sm leading-relaxed">
                 Your account has been created but isn&apos;t active yet. Please confirm your email
                 address using the link we&apos;ve just sent you. Access to your dashboard begins once
                 you&apos;ve confirmed it and we&apos;ve received payment.
               </p>
-              <Link href="/" className="inline-block mt-6 text-sm font-semibold" style={{ color: '#155230' }}>
+              <Link href="/" className="link inline-flex items-center min-h-[44px] mt-4 text-sm font-semibold">
                 ← Back to home
               </Link>
             </div>
@@ -147,8 +144,7 @@ function SignupForm() {
           {/* Plan badge */}
           <div className="text-center mb-8">
             <div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border mb-4"
-              style={{ background: '#edf7f2', borderColor: '#a7d9bc', color: '#155230' }}
+              className="pill text-sm px-4 py-2 mb-4"
             >
               {accountType === 'golf_club'
                 ? `✓ Golf Club — ${MONTHLY_PRICE.golf_club}/month`
@@ -156,30 +152,30 @@ function SignupForm() {
                 ? `✓ County Union — ${MONTHLY_PRICE.county_union}/month`
                 : '✓ Monthly plan'}
             </div>
-            <h1 className="text-3xl font-black tracking-tight mb-2" style={{ color: '#0a2818' }}>
+            <h1 className="heading-lg text-3xl md:text-4xl mb-2">
               Create your account
             </h1>
-            <p className="text-gray-500 text-sm">
+            <p className="text-muted text-sm">
               No setup fees · Cancel anytime
             </p>
           </div>
 
           <form
             onSubmit={handleSubmit}
-            className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 space-y-5"
+            className="card rounded-2xl p-5 sm:p-8 space-y-5"
           >
             {error && (
-              <div className="rounded-xl p-4 text-sm font-medium" style={{ background: '#fef2f2', color: '#dc2626' }}>
+              <div className="rounded-lg p-4 text-sm font-medium bg-danger-bg text-danger border border-danger-line">
                 {error}
               </div>
             )}
 
             {/* Account type selector */}
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label className="label">
                 Account type
               </label>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {([
                   { value: 'county_union', label: 'County Union', desc: 'Manage member clubs & county events' },
                   { value: 'golf_club', label: 'Golf Club', desc: 'Manage junior consent for your club' },
@@ -191,29 +187,27 @@ function SignupForm() {
                       setAccountType(opt.value)
                       setForm(prev => ({ ...prev, parentCountyId: '' }))
                     }}
-                    className="text-left px-4 py-3.5 rounded-xl border-2 transition-all"
-                    style={
+                    className={`text-left px-4 py-3.5 rounded-lg border transition-colors ${
                       accountType === opt.value
-                        ? { borderColor: '#155230', background: '#edf7f2' }
-                        : { borderColor: '#e5e7eb', background: '#fff' }
-                    }
+                        ? 'border-ink bg-warm ring-1 ring-ink'
+                        : 'border-line-strong bg-white hover:bg-warm'
+                    }`}
                   >
                     <div className="flex items-center gap-2 mb-1">
                       <div
-                        className="w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0"
-                        style={
+                        className={`w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
                           accountType === opt.value
-                            ? { borderColor: '#155230', background: '#155230' }
-                            : { borderColor: '#d1d5db', background: '#fff' }
-                        }
+                            ? 'border-ink bg-ink'
+                            : 'border-line-strong bg-white'
+                        }`}
                       >
                         {accountType === opt.value && (
                           <div className="w-1.5 h-1.5 rounded-full bg-white" />
                         )}
                       </div>
-                      <span className="text-sm font-bold text-gray-900">{opt.label}</span>
+                      <span className="text-sm font-semibold text-text">{opt.label}</span>
                     </div>
-                    <p className="text-xs text-gray-500 ml-6 leading-snug">{opt.desc}</p>
+                    <p className="text-xs text-muted ml-6 leading-snug">{opt.desc}</p>
                   </button>
                 ))}
               </div>
@@ -221,7 +215,7 @@ function SignupForm() {
 
             {/* Organisation name */}
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5" htmlFor="organisationName">
+              <label className="label" htmlFor="organisationName">
                 {accountType === 'golf_club' ? 'Golf club name' : 'County union name'}
               </label>
               <input
@@ -237,13 +231,12 @@ function SignupForm() {
                 value={form.organisationName}
                 onChange={handleChange}
                 className={inputClass}
-                style={ringStyle}
               />
             </div>
 
             {/* Governing body */}
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5" htmlFor="governingBody">
+              <label className="label" htmlFor="governingBody">
                 Governing body
               </label>
               <select
@@ -252,8 +245,7 @@ function SignupForm() {
                 required
                 value={form.governingBody}
                 onChange={handleChange}
-                className={`${inputClass} bg-white`}
-                style={ringStyle}
+                className={inputClass}
               >
                 <option value="">Select governing body</option>
                 {GOVERNING_BODIES.map(gb => (
@@ -264,7 +256,7 @@ function SignupForm() {
 
             {/* Contact name */}
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5" htmlFor="contactName">
+              <label className="label" htmlFor="contactName">
                 {accountType === 'golf_club' ? 'Club secretary full name' : 'County secretary full name'}
               </label>
               <input
@@ -276,13 +268,12 @@ function SignupForm() {
                 value={form.contactName}
                 onChange={handleChange}
                 className={inputClass}
-                style={ringStyle}
               />
             </div>
 
             {/* Email */}
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5" htmlFor="email">
+              <label className="label" htmlFor="email">
                 Email address
               </label>
               <input
@@ -296,13 +287,12 @@ function SignupForm() {
                 value={form.email}
                 onChange={handleChange}
                 className={inputClass}
-                style={ringStyle}
               />
             </div>
 
             {/* Phone */}
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5" htmlFor="phone">
+              <label className="label" htmlFor="phone">
                 Phone number
               </label>
               <input
@@ -314,14 +304,13 @@ function SignupForm() {
                 value={form.phone}
                 onChange={handleChange}
                 className={inputClass}
-                style={ringStyle}
               />
             </div>
 
             {/* Passwords */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5" htmlFor="password">
+                <label className="label" htmlFor="password">
                   Password
                 </label>
                 <input
@@ -334,11 +323,10 @@ function SignupForm() {
                   value={form.password}
                   onChange={handleChange}
                   className={inputClass}
-                  style={ringStyle}
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5" htmlFor="passwordConfirm">
+                <label className="label" htmlFor="passwordConfirm">
                   Confirm password
                 </label>
                 <input
@@ -351,7 +339,6 @@ function SignupForm() {
                   value={form.passwordConfirm}
                   onChange={handleChange}
                   className={inputClass}
-                  style={ringStyle}
                 />
               </div>
             </div>
@@ -360,8 +347,7 @@ function SignupForm() {
               type="submit"
               value="card"
               disabled={loadingMethod !== null}
-              className="w-full py-4 rounded-xl font-black text-base text-white transition-all hover:opacity-90 disabled:opacity-60"
-              style={{ background: 'linear-gradient(135deg,#155230,#1a6b3e)' }}
+              className="btn btn-primary btn-lg w-full"
             >
               {loadingMethod === 'card' ? 'Creating account…' : 'Continue to payment →'}
             </button>
@@ -369,10 +355,10 @@ function SignupForm() {
             {/* Invoice alternative */}
             <div className="relative">
               <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                <div className="w-full border-t border-gray-200" />
+                <div className="w-full border-t border-line" />
               </div>
               <div className="relative flex justify-center">
-                <span className="bg-white px-3 text-xs text-gray-400">or</span>
+                <span className="bg-white px-3 text-xs text-muted">or</span>
               </div>
             </div>
 
@@ -380,38 +366,35 @@ function SignupForm() {
               type="submit"
               value="invoice"
               disabled={loadingMethod !== null}
-              className="w-full py-3 rounded-xl font-semibold text-sm border-2 transition-all hover:bg-gray-50 disabled:opacity-60"
-              style={{ borderColor: '#155230', color: '#155230' }}
+              className="btn btn-secondary w-full"
             >
               {loadingMethod === 'invoice' ? 'Submitting request…' : 'Request an invoice instead'}
             </button>
-            <p className="text-center text-xs text-gray-400 leading-relaxed">
+            <p className="text-center text-xs text-muted leading-relaxed">
               Pay by invoice (BACS). Your account is created now but stays inactive — access
               begins once payment is received.
             </p>
 
-            <p className="text-center text-xs text-gray-400 leading-relaxed">
+            <p className="text-center text-xs text-muted leading-relaxed">
               By creating an account you agree to our terms of service and privacy policy.
             </p>
           </form>
 
-          <p className="text-center text-sm text-gray-500 mt-6">
+          <p className="text-center text-sm text-muted mt-6">
             Already have an account?{' '}
             <a
               href="https://countyconsent.uk/login"
-              className="font-semibold"
-              style={{ color: '#155230' }}
+              className="link font-semibold underline"
             >
               Sign in
             </a>
           </p>
 
-          <div className="mt-6 flex items-center justify-center gap-6">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {['UK GDPR compliant', 'UK and EU data storage', 'Cancel anytime'].map(item => (
-              <div key={item} className="flex items-center gap-1.5 text-xs text-gray-400">
+              <div key={item} className="flex items-center gap-1.5 text-xs text-muted">
                 <svg
-                  className="w-3.5 h-3.5 flex-shrink-0"
-                  style={{ color: '#34a866' }}
+                  className="w-3.5 h-3.5 flex-shrink-0 text-ink"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >

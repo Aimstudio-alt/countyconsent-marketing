@@ -61,30 +61,30 @@ export async function POST(request: NextRequest) {
         to: email,
         subject: `Your CountyConsent demo — ${date} at ${time}`,
         html: `
-          <div style="font-family: -apple-system, sans-serif; max-width: 560px; margin: 0 auto; color: #111827;">
-            <div style="background: #166534; padding: 24px; border-radius: 12px 12px 0 0;">
+          <div style="font-family: -apple-system, sans-serif; max-width: 560px; margin: 0 auto; color: #131313;">
+            <div style="background: #131313; padding: 24px; border-radius: 12px 12px 0 0;">
               <h1 style="color: white; margin: 0; font-size: 20px; font-weight: 700;">CountyConsent</h1>
             </div>
-            <div style="background: #f9fafb; padding: 32px; border-radius: 0 0 12px 12px; border: 1px solid #e5e7eb; border-top: none;">
-              <h2 style="color: #111827; font-size: 22px; margin: 0 0 12px;">Your demo is booked, ${firstName}.</h2>
-              <p style="color: #4b5563; line-height: 1.6; margin: 0 0 20px;">
+            <div style="background: #f4f3ee; padding: 32px; border-radius: 0 0 12px 12px; border: 1px solid #e6e4dd; border-top: none;">
+              <h2 style="color: #131313; font-size: 22px; margin: 0 0 12px;">Your demo is booked, ${firstName}.</h2>
+              <p style="color: #3d3b36; line-height: 1.6; margin: 0 0 20px;">
                 We've confirmed your booking for <strong>${organisation}</strong>. Here are the details:
               </p>
-              <div style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px 20px; margin: 0 0 20px;">
-                <p style="margin: 0 0 4px; color: #111827; font-weight: 600;">CountyConsent demo — ${organisation}</p>
-                <p style="margin: 0 0 4px; color: #374151;">${formatInviteDate(date)} · ${formatInviteTime(time)}</p>
-                <p style="margin: 0 0 16px; color: #6b7280; font-size: 14px;">Time zone: Europe/London</p>
-                <p style="margin: 0 0 4px; color: #374151; font-weight: 600;">Google Meet joining info</p>
-                <p style="margin: 0; color: #374151;">Video call link: <a href="${MEET_LINK}" style="color: #166534;">${MEET_LINK}</a></p>
+              <div style="background: white; border: 1px solid #e6e4dd; border-radius: 8px; padding: 16px 20px; margin: 0 0 20px;">
+                <p style="margin: 0 0 4px; color: #131313; font-weight: 600;">CountyConsent demo — ${organisation}</p>
+                <p style="margin: 0 0 4px; color: #3d3b36;">${formatInviteDate(date)} · ${formatInviteTime(time)}</p>
+                <p style="margin: 0 0 16px; color: #6c6960; font-size: 14px;">Time zone: Europe/London</p>
+                <p style="margin: 0 0 4px; color: #3d3b36; font-weight: 600;">Google Meet joining info</p>
+                <p style="margin: 0; color: #3d3b36;">Video call link: <a href="${MEET_LINK}" style="color: #131313;">${MEET_LINK}</a></p>
               </div>
               <p style="margin: 0 0 24px;">
-                <a href="${MEET_LINK}" style="display: inline-block; background: #166534; color: white; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px;">Join Google Meet</a>
+                <a href="${MEET_LINK}" style="display: inline-block; background: #131313; color: white; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px;">Join Google Meet</a>
               </p>
-              <p style="color: #4b5563; line-height: 1.6; margin: 0 0 24px;">
+              <p style="color: #3d3b36; line-height: 1.6; margin: 0 0 24px;">
                 Use the link above to join at your booked time. If you need to reschedule, just reply to this email.
               </p>
-              <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;" />
-              <p style="color: #9ca3af; font-size: 13px; margin: 0;">
+              <hr style="border: none; border-top: 1px solid #e6e4dd; margin: 24px 0;" />
+              <p style="color: #8e8a80; font-size: 13px; margin: 0;">
                 CountyConsent — GDPR-compliant digital consent for junior golf
               </p>
             </div>
@@ -103,14 +103,14 @@ export async function POST(request: NextRequest) {
         subject: `Demo booked: ${firstName} ${lastName} — ${date} at ${time}`,
         html: `
           <div style="font-family: -apple-system, sans-serif; max-width: 560px; margin: 0 auto;">
-            <h2 style="color: #111827;">New demo booking</h2>
+            <h2 style="color: #131313;">New demo booking</h2>
             <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-              <tr><td style="padding: 8px 0; color: #6b7280; width: 130px;">Name</td><td style="padding: 8px 0; color: #111827; font-weight: 600;">${firstName} ${lastName}</td></tr>
-              <tr><td style="padding: 8px 0; color: #6b7280;">Organisation</td><td style="padding: 8px 0; color: #111827; font-weight: 600;">${organisation}</td></tr>
-              <tr><td style="padding: 8px 0; color: #6b7280;">Email</td><td style="padding: 8px 0; color: #111827;"><a href="mailto:${email}">${email}</a></td></tr>
-              <tr><td style="padding: 8px 0; color: #6b7280;">Phone</td><td style="padding: 8px 0; color: #111827;">${phone || '—'}</td></tr>
-              <tr><td style="padding: 8px 0; color: #6b7280;">Date</td><td style="padding: 8px 0; color: #111827; font-weight: 600;">${date}</td></tr>
-              <tr><td style="padding: 8px 0; color: #6b7280;">Time</td><td style="padding: 8px 0; color: #111827; font-weight: 600;">${time}</td></tr>
+              <tr><td style="padding: 8px 0; color: #6c6960; width: 130px;">Name</td><td style="padding: 8px 0; color: #131313; font-weight: 600;">${firstName} ${lastName}</td></tr>
+              <tr><td style="padding: 8px 0; color: #6c6960;">Organisation</td><td style="padding: 8px 0; color: #131313; font-weight: 600;">${organisation}</td></tr>
+              <tr><td style="padding: 8px 0; color: #6c6960;">Email</td><td style="padding: 8px 0; color: #131313;"><a href="mailto:${email}">${email}</a></td></tr>
+              <tr><td style="padding: 8px 0; color: #6c6960;">Phone</td><td style="padding: 8px 0; color: #131313;">${phone || '—'}</td></tr>
+              <tr><td style="padding: 8px 0; color: #6c6960;">Date</td><td style="padding: 8px 0; color: #131313; font-weight: 600;">${date}</td></tr>
+              <tr><td style="padding: 8px 0; color: #6c6960;">Time</td><td style="padding: 8px 0; color: #131313; font-weight: 600;">${time}</td></tr>
             </table>
           </div>
         `,

@@ -29,51 +29,46 @@ export default function AnimatedShield() {
         .orbit-ring { animation: ringRotate 12s linear infinite; transform-origin: 120px 120px; }
       `}</style>
 
-      <svg viewBox="0 0 240 240" className="w-64 h-64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 240 240" className="w-56 h-56 sm:w-64 sm:h-64" fill="none" xmlns="http://www.w3.org/2000/svg">
         {/* Pulsing rings */}
-        <circle cx="120" cy="120" r="100" stroke="#155230" strokeWidth="1.5" strokeDasharray="4 6" className="shield-ring-2" />
-        <circle cx="120" cy="120" r="80" stroke="#228450" strokeWidth="1" strokeDasharray="3 5" className="shield-ring-1" />
+        <circle cx="120" cy="120" r="100" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 6" className="shield-ring-2 text-ink" />
+        <circle cx="120" cy="120" r="80" stroke="currentColor" strokeWidth="1" strokeDasharray="3 5" className="shield-ring-1 text-ink" />
 
         {/* Orbiting dot */}
         <g className="orbit-ring">
-          <circle cx="120" cy="22" r="5" fill="#c9921c" opacity="0.8" />
+          <circle cx="120" cy="22" r="5" fill="currentColor" className="text-muted" />
         </g>
 
         {/* Shield body */}
         <g className="shield-float">
           <path d="M120 40 L185 65 L185 120 C185 158 120 188 120 188 C120 188 55 158 55 120 L55 65 Z"
-            fill="url(#sg)" />
+            fill="currentColor" className="text-ink" />
           <path d="M120 52 L175 74 L175 122 C175 153 120 178 120 178 C120 178 65 153 65 122 L65 74 Z"
-            fill="white" opacity="0.08" />
+            fill="currentColor" opacity="0.08" className="text-on-ink" />
           {/* Check */}
           <path d="M93 118 L110 136 L148 98"
-            stroke="white" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"
-            className="shield-check" />
+            stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"
+            className="shield-check text-on-ink" />
         </g>
 
         {/* Floating badges */}
         <g transform="translate(168, 70)">
-          <rect width="56" height="26" rx="8" fill="white" stroke="#e5e7eb" strokeWidth="1" />
-          <circle cx="13" cy="13" r="7" fill="#edf7f2" />
-          <path d="M10 13 L12 15 L16 11" stroke="#155230" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="24" y="8" width="24" height="4" rx="2" fill="#155230" opacity="0.2" />
-          <rect x="24" y="15" width="16" height="3" rx="1.5" fill="#155230" opacity="0.12" />
+          <rect width="56" height="26" rx="8" fill="currentColor" className="text-surface" />
+          <rect x="0.5" y="0.5" width="55" height="25" rx="7.5" stroke="currentColor" strokeWidth="1" className="text-line" />
+          <circle cx="13" cy="13" r="7" fill="currentColor" className="text-warm" />
+          <path d="M10 13 L12 15 L16 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-ink" />
+          <rect x="24" y="8" width="24" height="4" rx="2" fill="currentColor" opacity="0.2" className="text-ink" />
+          <rect x="24" y="15" width="16" height="3" rx="1.5" fill="currentColor" opacity="0.12" className="text-ink" />
         </g>
 
         <g transform="translate(18, 140)">
-          <rect width="56" height="26" rx="8" fill="white" stroke="#e5e7eb" strokeWidth="1" />
-          <circle cx="13" cy="13" r="7" fill="#fffaeb" />
-          <text x="13" y="17" textAnchor="middle" fill="#92620a" fontSize="9" fontWeight="700">⚕</text>
-          <rect x="24" y="8" width="20" height="4" rx="2" fill="#92620a" opacity="0.2" />
-          <rect x="24" y="15" width="28" height="3" rx="1.5" fill="#92620a" opacity="0.12" />
+          <rect width="56" height="26" rx="8" fill="currentColor" className="text-surface" />
+          <rect x="0.5" y="0.5" width="55" height="25" rx="7.5" stroke="currentColor" strokeWidth="1" className="text-line" />
+          <circle cx="13" cy="13" r="7" fill="currentColor" className="text-warning-bg" />
+          <text x="13" y="17" textAnchor="middle" fill="currentColor" fontSize="9" fontWeight="700" className="text-warning">⚕</text>
+          <rect x="24" y="8" width="20" height="4" rx="2" fill="currentColor" opacity="0.2" className="text-warning" />
+          <rect x="24" y="15" width="28" height="3" rx="1.5" fill="currentColor" opacity="0.12" className="text-warning" />
         </g>
-
-        <defs>
-          <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#155230" />
-            <stop offset="100%" stopColor="#228450" />
-          </linearGradient>
-        </defs>
       </svg>
     </div>
   )

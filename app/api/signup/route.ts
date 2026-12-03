@@ -139,13 +139,13 @@ export async function POST(request: NextRequest) {
           to: ADMIN_EMAIL,
           subject: `New INVOICE signup: ${countyUnionName} (${typeLabel}) — ${price}/month`,
           html: `
-            <div style="font-family: -apple-system, sans-serif; max-width: 560px; margin: 0 auto; color: #111827;">
+            <div style="font-family: -apple-system, sans-serif; max-width: 560px; margin: 0 auto; color: #131313;">
               <h2 style="margin: 0 0 12px;">New invoice signup</h2>
-              <p style="color: #4b5563; margin: 0 0 16px;">
+              <p style="color: #3d3b36; margin: 0 0 16px;">
                 A new account has signed up and requested to be invoiced. Raise an invoice in
                 FreeAgent, then activate the account once payment is received.
               </p>
-              <ul style="color: #111827; line-height: 1.7;">
+              <ul style="color: #131313; line-height: 1.7;">
                 <li><strong>Organisation:</strong> ${countyUnionName}</li>
                 <li><strong>Account type:</strong> ${typeLabel}</li>
                 <li><strong>Price:</strong> ${price}/month</li>
@@ -154,7 +154,7 @@ export async function POST(request: NextRequest) {
                 <li><strong>Governing body:</strong> ${governingBody}</li>
                 ${resolvedAccountType === 'golf_club' && parentCountyName ? `<li><strong>County union:</strong> ${parentCountyName}</li>` : ''}
               </ul>
-              <p style="color: #6b7280; font-size: 13px; margin-top: 16px;">
+              <p style="color: #6c6960; font-size: 13px; margin-top: 16px;">
                 The account is created with subscription_status = 'pending_payment' and has no
                 dashboard access until you set it to active (and the person has confirmed their email).
               </p>

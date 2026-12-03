@@ -11,49 +11,43 @@ const points = [
 
 export default function Compliance() {
   return (
-    <section className="py-24 relative overflow-hidden" style={{background:'#f7f5ee'}}>
-      {/* Decorative blob */}
-      <div className="absolute top-0 right-0 w-96 h-96 rounded-full pointer-events-none opacity-30"
-        style={{background:'radial-gradient(circle,#a7d9bc,transparent)',transform:'translate(40%,-40%)'}} />
-
-      <div className="relative max-w-6xl mx-auto px-6">
+    <section className="section">
+      <div className="container-cc">
 
         {/* Pull quote at top */}
-        <div className="text-center mb-16">
-          <div className="inline-block text-xs font-semibold tracking-widest uppercase px-3.5 py-1.5 rounded-full mb-5 border"
-            style={{background:'#edf7f2',borderColor:'#a7d9bc',color:'#155230'}}>
+        <div className="text-center mb-12 md:mb-16">
+          <div className="eyebrow mb-5">
             Built for compliance
           </div>
-          <h2 className="text-3xl md:text-4xl font-black tracking-tight mb-6" style={{color:'#0a2818'}}>
+          <h2 className="heading-lg mb-8">
             Compliance doesn&apos;t have to<br className="hidden md:block" /> be complicated
           </h2>
 
           {/* Callout block */}
-          <div className="max-w-2xl mx-auto rounded-2xl p-6 border-l-4 text-left" style={{background:'white',borderLeftColor:'#c9921c'}}>
-            <p className="text-xl font-bold italic leading-snug mb-1" style={{color:'#0a2818'}}>
+          <div className="max-w-2xl mx-auto rounded-xl p-6 md:p-7 border border-line border-l-4 border-l-ink bg-warm text-left">
+            <p className="font-display text-lg md:text-xl font-semibold italic leading-snug text-text mb-2">
               &ldquo;We built CountyConsent because golf organisations were doing their best with paper — and their best wasn&apos;t enough to protect them.&rdquo;
             </p>
-            <p className="text-sm font-medium" style={{color:'#6b7280'}}>
+            <p className="text-sm font-medium text-muted">
               Built in partnership with Durham County Golf Union
             </p>
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-start">
           {/* Left */}
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-8 min-w-0">
             <AnimatedShield />
-            <div className="bg-white rounded-2xl p-7 shadow-sm border border-gray-100">
+            <div className="card p-6 md:p-7">
               <ul className="space-y-3.5">
                 {points.map((p, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
-                      style={{background:'#edf7f2'}}>
-                      <svg className="w-3 h-3" fill="none" stroke="#155230" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                    <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 bg-ink text-on-ink">
+                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                       </svg>
                     </div>
-                    <span className="text-gray-700 font-medium text-sm">{p.text}</span>
+                    <span className="text-body font-medium text-[15px]">{p.text}</span>
                   </li>
                 ))}
               </ul>
@@ -61,20 +55,19 @@ export default function Compliance() {
           </div>
 
           {/* Right */}
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-6 min-w-0">
             <AuditMockup />
-            <div className="rounded-2xl p-7 text-center" style={{background:'linear-gradient(135deg,#0a2818,#155230)'}}>
-              <div className="text-5xl font-black text-white mb-2" style={{textShadow:'0 0 30px rgba(34,132,80,0.5)'}}>1</div>
-              <div className="text-green-200 font-bold text-lg mb-1">month legal deadline</div>
-              <div className="text-green-300 text-sm">to respond to any Subject Access Request</div>
-              <div className="mt-5 pt-5 border-t border-white/10">
-                <p className="text-white/70 text-sm">CountyConsent generates a ready-to-send response in seconds.</p>
+            <div className="card-warm p-7 text-center">
+              <div className="font-display tabular-nums text-5xl font-semibold text-ink mb-2 leading-none">1</div>
+              <div className="text-text font-semibold text-lg mb-1">month legal deadline</div>
+              <div className="text-muted text-sm">to respond to any Subject Access Request</div>
+              <div className="mt-5 pt-5 border-t border-line">
+                <p className="text-body text-sm">CountyConsent generates a ready-to-send response in seconds.</p>
               </div>
             </div>
-            <a href="#demo" className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-bold text-white text-sm transition-all hover:opacity-90"
-              style={{background:'linear-gradient(135deg,#155230,#1a6b3e)'}}>
+            <a href="#demo" className="btn btn-primary btn-lg w-full whitespace-normal text-center leading-snug">
               Talk to us about your organisation
-              <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </a>
