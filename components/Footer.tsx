@@ -57,9 +57,9 @@ export default function Footer() {
             <Image
               src="/cyber-essentials.png"
               alt="Cyber Essentials Certified"
-              width={1280}
-              height={605}
-              className="h-9 w-auto"
+              width={1136}
+              height={427}
+              className="h-8 w-auto"
             />
           </a>
           <p className="text-xs text-muted">
