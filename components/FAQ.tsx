@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: 'Is it really built for golf organisations?',
-    a: 'Yes. CountyConsent was built in direct partnership with Durham County Golf Union and is designed for both county unions and individual golf clubs. It reflects the real workflows, safeguarding requirements, and England Golf accreditation standards that organisations face.',
+    a: 'Yes. CountyConsent was built in direct partnership with Durham County Golf Union and is designed for both county unions and individual golf clubs. It reflects how clubs and counties really work, and helps them keep clear, complete safeguarding and consent records they can show when asked.',
   },
   {
     q: 'Can I see the platform before signing up?',

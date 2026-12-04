@@ -289,7 +289,7 @@ export async function POST(request: NextRequest) {
       const invoice = event.data.object as Stripe.Invoice
       // Only act on invoices for genuine CountyConsent subscriptions (shared account).
       // Stripe v22 (basil): subscription metadata lives under parent.subscription_details.
-      const invoiceSubMeta = (invoice as any).parent?.subscription_details?.metadata
+      const invoiceSubMeta = invoice.parent?.subscription_details?.metadata
       if (!invoiceSubMeta?.supabase_user_id) break
       const customerId = typeof invoice.customer === 'string' ? invoice.customer : invoice.customer?.id
       if (customerId) {
