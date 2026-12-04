@@ -14,6 +14,8 @@ This policy describes how we handle personal data **of website visitors, club an
 
 **Important — children's data:** Where CountyConsent is used by a golf club or county union to manage junior golfer information and parental consent, that organisation is the **data controller** for the junior golfers' personal data, and SentinelHQ Ltd acts as a **data processor** on their behalf. Our handling of that data is governed by our Data Processing Agreement with each organisation, not by this policy.
 
+**DBS checks and safeguarding training:** Where an organisation uses CountyConsent to record the DBS checks and safeguarding training of its volunteers, coaches, team managers and welfare officers, that organisation is the **data controller** for those records. It decides why they are kept and the lawful basis for keeping them, and SentinelHQ Ltd acts as its **data processor**. Only the details the organisation types in are kept: never a copy of a DBS certificate, and nothing about what a check contained. Only the organisation's admins can see these records in the Service; SentinelHQ staff can access them for support and maintenance only. If you have questions about your own record, please contact the organisation.
+
 ## 2. Who we are (Data Controller)
 
 **SentinelHQ Ltd**
@@ -60,7 +62,7 @@ We do **not** sell your personal data. Some subprocessors may process data outsi
 
 ## 6. How long we keep data
 
-We keep personal data only as long as necessary for the purposes set out above, or as required by law. Account and consent records are retained for the duration of the relationship with the relevant organisation and for a reasonable period afterwards. Specific retention periods for junior data are set by the controlling organisation.
+We keep personal data only as long as necessary for the purposes set out above, or as required by law. Account and consent records are retained for the duration of the relationship with the relevant organisation and for a reasonable period afterwards. Specific retention periods for junior data are set by the controlling organisation. Retention of DBS check and safeguarding training records is also set by the organisation: when someone leaves, their records are kept for the period it chooses and then deleted automatically.
 
 ## 7. Your rights
 
