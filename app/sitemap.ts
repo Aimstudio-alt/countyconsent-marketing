@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://www.countyconsent.co.uk";
+const BASE_URL = "https://countyconsent.co.uk";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
