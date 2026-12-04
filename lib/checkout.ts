@@ -39,7 +39,7 @@ export type CheckoutDetails = {
 export async function createSignupCheckout(d: CheckoutDetails) {
   const { stripe, isTest } = getStripeClient()
   const plan = 'monthly' as const
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://countyconsent.co.uk'
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://countyconsent.co.uk'
   return stripe.checkout.sessions.create({
     mode: 'subscription',
     payment_method_types: ['card'],
@@ -62,8 +62,8 @@ export async function createSignupCheckout(d: CheckoutDetails) {
         ...(d.accountType === 'golf_club' && d.parentCountyName ? { parent_county_name: d.parentCountyName } : {}),
       },
     },
-    success_url: `${appUrl}/welcome?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${appUrl}/signup?plan=${plan}`,
+    success_url: `${siteUrl}/welcome?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${siteUrl}/signup?plan=${plan}`,
     allow_promotion_codes: true,
   })
 }

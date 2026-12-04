@@ -8,7 +8,7 @@ const risks = [
       </svg>
     ),
     headline: 'Medical emergency on a trip',
-    text: 'What if a young golfer has a medical emergency and the consent form — with their allergy information and GP number — is back at the office?',
+    text: 'What if a young golfer has a medical emergency and the consent form, with their allergy information and GP number, is back at the office?',
     tag: 'Real risk',
   },
   {
@@ -19,7 +19,7 @@ const risks = [
       </svg>
     ),
     headline: 'No audit trail to prove consent',
-    text: 'What if a parent disputes they ever gave consent — and you have no digital record, no timestamp, and no signature to prove they did?',
+    text: 'What if a parent disputes they ever gave consent, and you have no digital record, no timestamp, and no signature to prove they did?',
     tag: 'Legal risk',
   },
   {

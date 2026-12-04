@@ -68,7 +68,7 @@ export default async function WelcomePage({
               {
                 step: '3',
                 title: 'Send consent requests',
-                desc: 'Once your golfers are added, send consent requests straight from their record, to everyone at once, or to a single parent. No trip required first.',
+                desc: 'Once your golfers are added, send consent requests straight from their record, to everyone at once or to a single parent. No trip required first.',
               },
             ].map(({ step, title, desc }) => (
               <li key={step} className="flex gap-4">

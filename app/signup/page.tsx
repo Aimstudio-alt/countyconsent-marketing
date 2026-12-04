@@ -127,7 +127,7 @@ function SignupForm() {
                 Invoice request received
               </h1>
               <p className="text-body text-sm leading-relaxed mb-3">
-                Thanks — we&apos;ve received your request and will email an invoice to{' '}
+                Thanks, we&apos;ve received your request and will email an invoice to{' '}
                 <strong>{form.email}</strong>.
               </p>
               <p className="text-body text-sm leading-relaxed">
@@ -147,9 +147,9 @@ function SignupForm() {
               className="pill text-sm px-4 py-2 mb-4"
             >
               {accountType === 'golf_club'
-                ? `✓ Golf Club — ${MONTHLY_PRICE.golf_club}/month`
+                ? `✓ Golf Club, ${MONTHLY_PRICE.golf_club}/month`
                 : accountType === 'county_union'
-                ? `✓ County Union — ${MONTHLY_PRICE.county_union}/month`
+                ? `✓ County Union, ${MONTHLY_PRICE.county_union}/month`
                 : '✓ Monthly plan'}
             </div>
             <h1 className="heading-lg text-3xl md:text-4xl mb-2">
@@ -371,7 +371,7 @@ function SignupForm() {
               {loadingMethod === 'invoice' ? 'Submitting request…' : 'Request an invoice instead'}
             </button>
             <p className="text-center text-xs text-muted leading-relaxed">
-              Pay by invoice (BACS). Your account is created now but stays inactive — access
+              Pay by invoice (BACS). Your account is created now but stays inactive. Access
               begins once payment is received.
             </p>
 

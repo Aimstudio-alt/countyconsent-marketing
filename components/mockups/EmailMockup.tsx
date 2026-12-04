@@ -40,7 +40,7 @@ export default function EmailMockup() {
                   Hi Sarah, Ashgrove Golf Club needs a consent form completed for <strong>Archie Thompson</strong>.
                 </p>
                 <p className="text-xs text-body leading-relaxed">
-                  Takes about 3 minutes — no account needed.
+                  Takes about 3 minutes. No account needed.
                 </p>
                 <button className="w-full py-2 bg-ink text-on-ink text-xs font-semibold rounded-lg">
                   Complete consent form →

@@ -20,14 +20,14 @@ export async function POST(request: NextRequest) {
       ? (isTest ? process.env.TEST_STRIPE_MONTHLY_PRICE_ID! : process.env.STRIPE_MONTHLY_PRICE_ID!)
       : (isTest ? process.env.TEST_STRIPE_ANNUAL_PRICE_ID! : process.env.STRIPE_ANNUAL_PRICE_ID!)
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://countyconsent.co.uk'
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://countyconsent.co.uk'
 
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       payment_method_types: ['card'],
       line_items: [{ price: priceId, quantity: 1 }],
-      success_url: `${appUrl}/welcome?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${appUrl}/pricing`,
+      success_url: `${siteUrl}/welcome?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${siteUrl}/pricing`,
       allow_promotion_codes: true,
     })
 

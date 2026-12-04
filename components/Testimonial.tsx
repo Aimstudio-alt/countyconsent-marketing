@@ -14,7 +14,7 @@ const testimonials = [
   },
   {
     quote: [
-      'CountyConsent has taken the pain out of junior consent for us. Parents complete everything online, our safeguarding team can see exactly who’s covered at a glance, and it even syncs with our GolfGenius platform — nothing gets lost in email chains or paper forms.',
+      'CountyConsent has taken the pain out of junior consent for us. Parents complete everything online, our safeguarding team can see exactly who’s covered at a glance, and it even syncs with our GolfGenius platform. Nothing gets lost in email chains or paper forms.',
       'Setup was straightforward and the support has been first class. I’d recommend it to any county union or club.',
     ],
     name: 'Simon Coultas',
