@@ -71,9 +71,18 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-line flex flex-col md:flex-row items-center md:items-start justify-between gap-4 text-center md:text-left">
-          <p className="text-xs text-muted">
-            &copy; {new Date().getFullYear()} CountyConsent. All rights reserved. Built in partnership with Durham County Golf Union.
-          </p>
+          <div className="space-y-2 max-w-xl min-w-0">
+            <p className="text-xs text-muted">
+              &copy; {new Date().getFullYear()} CountyConsent. All rights reserved. Built in partnership with Durham County Golf Union.
+            </p>
+            <p className="text-xs text-muted leading-relaxed">
+              SentinelHQ Limited. Registered in England and Wales, company number 17242389. Registered office: 32 Thornbridge, Washington, NE38 8TJ. ICO registration number{' '}
+              <a href="https://ico.org.uk/ESDWebPages/Entry/ZC175485" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-4">
+                ZC175485
+              </a>
+              .
+            </p>
+          </div>
           <nav className="flex items-center gap-4 text-xs">
             {[['Privacy','/legal/privacy'],['Cookies','/legal/cookies'],['Terms','/legal/terms']].map(([label, href]) => (
               <a key={label} href={href} className="text-ink hover:underline underline-offset-4">{label}</a>
