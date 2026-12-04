@@ -16,6 +16,14 @@ const faqs = [
     a: 'Your data is stored in the UK and EU. A small number of service providers, such as our email and payment providers, are based in the US. Any transfer is covered by UK-approved safeguards such as the International Data Transfer Agreement or Standard Contractual Clauses. Your data handling is built to support UK GDPR compliance.',
   },
   {
+    q: 'Do you store DBS certificates?',
+    a: 'No. We never upload or store DBS certificates, and CountyConsent refuses any file you try to add. Only a record of the check is kept: the check type, certificate number, date issued, decision, DBS Update Service status and renewal date. The certificate number is hidden on screen apart from its last four digits.',
+  },
+  {
+    q: 'Who can see volunteer check records?',
+    a: 'Only your club or county admins. Team managers and other staff users cannot see them. SentinelHQ staff can access them for support and maintenance only.',
+  },
+  {
     q: 'Can we cancel anytime?',
     a: 'Yes. You can cancel at any time and your subscription will run until the end of the current monthly billing period.',
   },
