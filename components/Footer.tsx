@@ -1,5 +1,9 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { Brand } from './Brand'
+
+const CYBER_ESSENTIALS_URL =
+  'https://registry.blockmarktech.com/certificates/bae84c84-f87c-42c1-bc3b-b4300223747d/?share_key=SdJHlpcDw_YpG0-eTE8GmmUzmJjpEDvQ5RNjVHS6SPU'
 
 export default function Footer() {
   return (
@@ -45,6 +49,25 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+        </div>
+
+        {/* Cyber Essentials */}
+        <div className="pt-8 pb-8 border-t border-line flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left">
+          <a href={CYBER_ESSENTIALS_URL} target="_blank" rel="noopener noreferrer" className="flex-shrink-0">
+            <Image
+              src="/cyber-essentials.png"
+              alt="Cyber Essentials Certified"
+              width={1280}
+              height={605}
+              className="h-9 w-auto"
+            />
+          </a>
+          <p className="text-xs text-muted">
+            SentinelHQ Limited is Cyber Essentials certified.{' '}
+            <a href={CYBER_ESSENTIALS_URL} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-4">
+              Verify certificate
+            </a>
+          </p>
         </div>
 
         <div className="pt-8 border-t border-line flex flex-col md:flex-row items-center md:items-start justify-between gap-4 text-center md:text-left">
