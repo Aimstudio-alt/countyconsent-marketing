@@ -17,8 +17,7 @@ export default function TestimonialPullQuote() {
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
           <div className="h-px w-8 bg-line-strong hidden sm:block" />
-          <span className="text-sm font-semibold text-ink">Paul Tinkler</span>
-          <span className="text-sm text-subtle">—</span>
+          <span className="text-sm font-semibold text-ink">Paul Tinkler,</span>
           <span className="text-sm text-muted">Junior Safeguarding Chair, Durham County Golf Union</span>
           <div className="h-px w-8 bg-line-strong hidden sm:block" />
         </div>

@@ -10,25 +10,25 @@ Cookies are small text files placed on your device when you visit a website. The
 
 ## Cookies we use
 
-**Strictly necessary cookies** — required for the Service to work. These include authentication and session cookies that keep you logged in and secure your session. These cannot be switched off.
+**Strictly necessary cookies.** Required for the Service to work. These include authentication and session cookies that keep you logged in and secure your session. These cannot be switched off.
 
-**Functional cookies** — remember your preferences and settings to improve your experience.
+**Functional cookies.** Remember your preferences and settings to improve your experience.
 
-**Analytics cookies** *(if applicable)* — help us understand how visitors use the Service so we can improve it. These are only set with your consent.
+**Analytics cookies** *(if applicable)*. Help us understand how visitors use the Service so we can improve it. These are only set with your consent.
 
 ## Third-party cookies
 
 Some cookies may be set by the services we use to operate CountyConsent, including:
 
-- **Supabase** — authentication and session management
-- **Vercel** — hosting and performance
-- **Stripe** — payment processing (on billing pages only)
+- **Supabase**, authentication and session management
+- **Vercel**, hosting and performance
+- **Stripe**, payment processing (on billing pages only)
 
 ## Managing cookies
 
 Where we use non-essential cookies, we ask for your consent before setting them. You can change your preferences at any time via the cookie banner or your browser settings. Blocking strictly necessary cookies may prevent parts of the Service from working.
 
-Most browsers let you refuse or delete cookies — see your browser's help pages for instructions.
+Most browsers let you refuse or delete cookies. See your browser's help pages for instructions.
 
 ## Changes
 

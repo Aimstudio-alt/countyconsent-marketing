@@ -24,7 +24,7 @@ export default function ThankYou() {
               'You\'ll receive a video call link before your session',
               'We\'ll walk you through the platform live, tailored to county golf',
               'Bring any questions about safeguarding, compliance, or getting started',
-              'No obligation — just a genuinely helpful conversation',
+              'No obligation, just a genuinely helpful conversation',
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5 text-sm text-body">
                 <svg className="w-4 h-4 text-ink flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">

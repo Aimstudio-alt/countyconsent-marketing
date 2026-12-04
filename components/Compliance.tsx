@@ -26,7 +26,7 @@ export default function Compliance() {
           {/* Callout block */}
           <div className="max-w-2xl mx-auto rounded-xl p-6 md:p-7 border border-line border-l-4 border-l-ink bg-warm text-left">
             <p className="font-display text-lg md:text-xl font-semibold italic leading-snug text-text mb-2">
-              &ldquo;We built CountyConsent because golf organisations were doing their best with paper — and their best wasn&apos;t enough to protect them.&rdquo;
+              &ldquo;We built CountyConsent because golf organisations were doing their best with paper, and their best wasn&apos;t enough to protect them.&rdquo;
             </p>
             <p className="text-sm font-medium text-muted">
               Built in partnership with Durham County Golf Union

@@ -40,7 +40,7 @@ export default function ConsentFormMockup() {
           <div className="bg-warning-bg border border-warning-line rounded-xl p-2.5">
             <p className="text-xs font-semibold text-warning mb-1">Medical information</p>
             <div className="flex items-center justify-between">
-              <span className="text-xs text-warning">Asthma — inhaler required</span>
+              <span className="text-xs text-warning">Asthma, inhaler required</span>
               <div className="w-8 h-4 bg-warning rounded-full flex-shrink-0 flex items-center justify-end pr-0.5">
                 <div className="w-3 h-3 bg-surface rounded-full shadow-sm" />
               </div>

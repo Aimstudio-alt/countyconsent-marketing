@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
               <h1 style="color: white; margin: 0; font-size: 20px; font-weight: 700;">CountyConsent</h1>
             </div>
             <div style="background: #f4f3ee; padding: 32px; border-radius: 0 0 12px 12px; border: 1px solid #e6e4dd; border-top: none;">
-              <h2 style="color: #131313; font-size: 22px; margin: 0 0 12px;">Thanks, ${firstName} — we'll be in touch soon.</h2>
+              <h2 style="color: #131313; font-size: 22px; margin: 0 0 12px;">Thanks, ${firstName}. We'll be in touch soon.</h2>
               <p style="color: #3d3b36; line-height: 1.6; margin: 0 0 20px;">
                 We've received your demo request for <strong>${organisation}</strong>. A member of the team will contact you within one working day to arrange a 30-minute walkthrough.
               </p>
@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
               </p>
               <hr style="border: none; border-top: 1px solid #e6e4dd; margin: 24px 0;" />
               <p style="color: #8e8a80; font-size: 13px; margin: 0;">
-                CountyConsent — GDPR-compliant digital consent for junior golf
+                CountyConsent, GDPR-compliant digital consent for junior golf
               </p>
             </div>
           </div>
@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
       await resend.emails.send({
         from: FROM_EMAIL,
         to: ADMIN_EMAIL,
-        subject: `New demo request: ${firstName} ${lastName} — ${organisation}`,
+        subject: `New demo request: ${firstName} ${lastName}, ${organisation}`,
         html: `
           <div style="font-family: -apple-system, sans-serif; max-width: 560px; margin: 0 auto;">
             <h2 style="color: #131313;">New CountyConsent demo request</h2>
@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
               <tr><td style="padding: 8px 0; color: #6c6960; width: 130px;">Name</td><td style="padding: 8px 0; color: #131313; font-weight: 600;">${firstName} ${lastName}</td></tr>
               <tr><td style="padding: 8px 0; color: #6c6960;">Organisation</td><td style="padding: 8px 0; color: #131313; font-weight: 600;">${organisation}</td></tr>
               <tr><td style="padding: 8px 0; color: #6c6960;">Email</td><td style="padding: 8px 0; color: #131313;"><a href="mailto:${email}">${email}</a></td></tr>
-              <tr><td style="padding: 8px 0; color: #6c6960;">Phone</td><td style="padding: 8px 0; color: #131313;">${phone || '—'}</td></tr>
+              <tr><td style="padding: 8px 0; color: #6c6960;">Phone</td><td style="padding: 8px 0; color: #131313;">${phone || 'Not given'}</td></tr>
             </table>
           </div>
         `,

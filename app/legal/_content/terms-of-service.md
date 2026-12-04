@@ -65,4 +65,4 @@ These Terms are governed by the laws of England and Wales, and the courts of Eng
 
 ## 12. Contact
 
-**SentinelHQ Ltd** — hello@sentinelhq.co.uk
+**SentinelHQ Ltd**, hello@sentinelhq.co.uk

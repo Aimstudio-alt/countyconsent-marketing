@@ -25,7 +25,7 @@ export default function TripSetupMockup() {
         </div>
         {/* Assign section */}
         <div className="px-5 py-3 border-b border-line">
-          <p className="text-xs font-semibold text-body mb-2">Golfers from the register — consent status</p>
+          <p className="text-xs font-semibold text-body mb-2">Consent status of golfers from the register</p>
           <div className="space-y-2">
             {juniors.map((j) => (
               <div key={j.name} className="flex items-center justify-between">

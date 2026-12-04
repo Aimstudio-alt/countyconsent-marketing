@@ -34,12 +34,12 @@ export default function WelcomePage() {
               {
                 step: '2',
                 title: 'Add your junior members',
-                desc: 'Import your junior roster — their medical information and emergency contacts are stored securely.',
+                desc: 'Import your junior roster. Their medical information and emergency contacts are stored securely.',
               },
               {
                 step: '3',
                 title: 'Send consent requests',
-                desc: 'Once your golfers are added, send consent requests straight from their record — to everyone at once, or to a single parent. No trip required first.',
+                desc: 'Once your golfers are added, send consent requests straight from their record, to everyone at once or to a single parent. No trip required first.',
               },
             ].map(({ step, title, desc }) => (
               <li key={step} className="flex gap-4">

@@ -11,13 +11,13 @@ export default function DemoSection() {
             Interactive demo
           </div>
           <h2 className="heading-lg mb-5">
-            See it in action —{" "}
+            See it in action,{" "}
             <span className="text-muted">
               try it yourself
             </span>
           </h2>
           <p className="lede max-w-2xl mx-auto">
-            Walk through the full consent workflow in our interactive demo. No sign-up needed — fictional data, real experience.
+            Walk through the full consent workflow in our interactive demo. No sign-up needed. Fictional data, real experience.
           </p>
         </div>
 
@@ -43,7 +43,7 @@ export default function DemoSection() {
 
             {/* Demo banner inside */}
             <div className="text-center py-1.5 px-3 text-xs font-semibold bg-ink text-on-ink">
-              This is a demo — no real data is stored
+              This is a demo. No real data is stored
             </div>
 
             {/* App nav preview */}
@@ -102,7 +102,7 @@ export default function DemoSection() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                Try it yourself — free, instant
+                Try it yourself, free and instant
               </a>
             </div>
           </div>
