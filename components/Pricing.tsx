@@ -5,6 +5,7 @@ const clubFeatures = [
   'Secure digital consent forms',
   'Medical alerts & emergency contacts',
   'Consent expiry tracking',
+  'DBS check and safeguarding training records',
   'Full audit trail & exports',
   'Golf Genius sync',
   'GDPR & ICO-ready reporting',
@@ -102,7 +103,7 @@ export default function Pricing() {
         </div>
 
         <p className="text-center text-sm text-muted">
-          Questions? <a href="/#demo" className="link underline">Request a demo</a>{' '}and we&apos;ll walk you through the platform before you commit.
+          Questions? <Link href="/#demo" className="link underline">Request a demo</Link>{' '}and we&apos;ll walk you through the platform before you commit.
         </p>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Brand } from './Brand'
 
 export default function Footer() {
@@ -13,9 +14,9 @@ export default function Footer() {
             <p className="text-sm leading-relaxed mb-5 text-muted max-w-sm">
               Junior Golf Safeguarding, Done Right. A GDPR-compliant digital consent system built specifically for golf clubs and county unions.
             </p>
-            <a href="/#demo" className="btn btn-primary">
+            <Link href="/#demo" className="btn btn-primary">
               Request a demo
-            </a>
+            </Link>
           </div>
 
           {/* Links */}
