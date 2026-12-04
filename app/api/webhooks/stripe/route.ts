@@ -207,7 +207,7 @@ export async function POST(request: NextRequest) {
                 </p>
                 <hr style="border: none; border-top: 1px solid #e6e4dd; margin: 24px 0;" />
                 <p style="color: #8e8a80; font-size: 13px; margin: 0;">
-                  CountyConsent — GDPR-compliant digital consent for county golf unions
+                  CountyConsent, GDPR-compliant digital consent for county golf unions
                 </p>
               </div>
             </div>
@@ -220,7 +220,7 @@ export async function POST(request: NextRequest) {
           subject: `New subscriber: ${name || email} (${plan})`,
           html: `<p>New CountyConsent subscriber.</p>
           <ul>
-            <li><strong>Name:</strong> ${name || '—'}</li>
+            <li><strong>Name:</strong> ${name || 'Not given'}</li>
             <li><strong>Email:</strong> ${email}</li>
             <li><strong>Plan:</strong> ${plan}</li>
             <li><strong>Status:</strong> ${subscription.status}</li>

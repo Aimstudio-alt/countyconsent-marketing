@@ -47,7 +47,7 @@ const STATUS_STYLES: Record<string, string> = {
 }
 
 function fmt(dateStr: string | null) {
-  if (!dateStr) return '—'
+  if (!dateStr) return 'Not set'
   return new Date(dateStr).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
@@ -397,7 +397,7 @@ export default function AdminPage() {
             <div className="p-5 sm:p-6 border-b border-line flex items-center justify-between gap-4">
               <div>
                 <h2 className="font-semibold tracking-tight text-text text-lg">Create free account</h2>
-                <p className="text-xs text-muted mt-0.5">Complimentary access — no payment required</p>
+                <p className="text-xs text-muted mt-0.5">Complimentary access, no payment required</p>
               </div>
               <button onClick={closeFreeModal} className="-mr-2 w-11 h-11 inline-flex items-center justify-center rounded-lg text-muted hover:text-ink hover:bg-warm transition-colors flex-shrink-0">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -419,7 +419,7 @@ export default function AdminPage() {
                     <p className="text-xs text-muted mt-0.5">
                       {freeSuccess.resetEmailSent
                         ? 'A password setup email has been sent to the user.'
-                        : 'Account created — password reset email could not be sent automatically.'}
+                        : 'Account created, but the password reset email could not be sent automatically.'}
                     </p>
                   </div>
                 </div>

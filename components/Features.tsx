@@ -7,7 +7,7 @@ const features = [
       </svg>
     ),
     title: 'Secure digital consent forms',
-    description: 'Every parent gets a unique, tamper-evident link. No account needed — complete on any device in under 3 minutes.',
+    description: 'Every parent gets a unique, tamper-evident link. No account needed. Complete on any device in under 3 minutes.',
   },
   {
     icon: (
@@ -17,7 +17,7 @@ const features = [
       </svg>
     ),
     title: 'Medical alerts',
-    description: 'Critical health information is instantly visible to staff — allergies, conditions, medication — exactly when needed.',
+    description: 'Critical health information, including allergies, conditions and medication, is instantly visible to staff exactly when needed.',
   },
   {
     icon: (
@@ -38,7 +38,7 @@ const features = [
       </svg>
     ),
     title: 'GDPR compliant',
-    description: 'UK and EU data storage, ICO-ready reporting, and full special category data handling — built to the standard from day one.',
+    description: 'UK and EU data storage, ICO-ready reporting, and full special category data handling, built to the standard from day one.',
   },
   {
     icon: (
@@ -59,7 +59,7 @@ const features = [
       </svg>
     ),
     title: 'Role-based access',
-    description: 'Staff see only what they need. Medical data is protected — accessible only to those who need it on the day.',
+    description: 'Staff see only what they need. Medical data is protected, accessible only to those who need it on the day.',
   },
   {
     icon: (
@@ -69,7 +69,7 @@ const features = [
       </svg>
     ),
     title: 'Junior golfer register',
-    description: 'Every junior in one place — name, club, age, consent status, and medical flags visible at a glance. No trip needed to see it.',
+    description: 'Every junior in one place, with name, club, age, consent status and medical flags visible at a glance. No trip needed to see it.',
   },
   {
     icon: (
@@ -80,7 +80,7 @@ const features = [
       </svg>
     ),
     title: '18th-birthday review alerts',
-    description: 'Automatic alerts when a junior turns 18, with a guided workflow to review and update their record — supporting your data accuracy and storage-limitation obligations.',
+    description: 'Automatic alerts when a junior turns 18, with a guided workflow to review and update their record, supporting your data accuracy and storage-limitation obligations.',
   },
   {
     icon: (
@@ -90,7 +90,7 @@ const features = [
       </svg>
     ),
     title: 'Live dashboard',
-    description: 'The dashboard refreshes automatically as consent forms arrive — no manual refresh needed during the busy run-up to a trip.',
+    description: 'The dashboard refreshes automatically as consent forms arrive, so no manual refresh is needed during the busy run-up to a trip.',
   },
 ]
 
@@ -106,7 +106,7 @@ export default function Features() {
             Everything your organisation needs,<br className="hidden md:block" />nothing it doesn&apos;t
           </h2>
           <p className="lede max-w-2xl mx-auto">
-            Purpose-built for junior golf. No generic safeguarding software shoehorned to fit — designed for exactly this use case.
+            Purpose-built for junior golf. No generic safeguarding software shoehorned to fit. Designed for exactly this use case.
           </p>
         </div>
 

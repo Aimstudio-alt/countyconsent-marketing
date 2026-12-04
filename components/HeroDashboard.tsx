@@ -54,7 +54,7 @@ export default function HeroDashboard() {
             {/* Top bar */}
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-line">
               <div className="min-w-0">
-                <h2 className="text-sm font-semibold text-text truncate">Ashgrove Golf Club — Junior Register</h2>
+                <h2 className="text-sm font-semibold text-text truncate">Ashgrove Golf Club, Junior Register</h2>
                 <p className="text-xs text-muted">42 golfers · updated 2 minutes ago</p>
               </div>
               <div className="flex items-center gap-2">

@@ -137,7 +137,7 @@ export async function POST(request: NextRequest) {
         await resend.emails.send({
           from: FROM_EMAIL,
           to: ADMIN_EMAIL,
-          subject: `New INVOICE signup: ${countyUnionName} (${typeLabel}) — ${price}/month`,
+          subject: `New INVOICE signup: ${countyUnionName} (${typeLabel}), ${price}/month`,
           html: `
             <div style="font-family: -apple-system, sans-serif; max-width: 560px; margin: 0 auto; color: #131313;">
               <h2 style="margin: 0 0 12px;">New invoice signup</h2>

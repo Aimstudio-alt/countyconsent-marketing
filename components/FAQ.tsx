@@ -9,7 +9,7 @@ const faqs = [
   },
   {
     q: 'How many staff users can we have?',
-    a: 'Unlimited. Add as many coaches, administrators, and county staff as you need — your subscription covers your entire organisation.',
+    a: 'Unlimited. Add as many coaches, administrators, and county staff as you need. Your subscription covers your entire organisation.',
   },
   {
     q: 'Where is our data stored?',

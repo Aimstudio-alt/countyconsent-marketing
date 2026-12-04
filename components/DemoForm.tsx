@@ -53,7 +53,7 @@ export default function DemoForm() {
               See CountyConsent in action
             </h2>
             <p className="lede mb-8">
-              We&apos;ll show you exactly how CountyConsent works for your organisation — and answer any questions you have about safeguarding, data compliance, or implementation.
+              We&apos;ll show you exactly how CountyConsent works for your organisation, and answer any questions you have about safeguarding, data compliance, or implementation.
             </p>
 
             <ul className="space-y-3">

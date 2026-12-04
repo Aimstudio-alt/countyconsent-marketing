@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
       await resend.emails.send({
         from: FROM_EMAIL,
         to: email,
-        subject: `Your CountyConsent demo — ${date} at ${time}`,
+        subject: `Your CountyConsent demo, ${date} at ${time}`,
         html: `
           <div style="font-family: -apple-system, sans-serif; max-width: 560px; margin: 0 auto; color: #131313;">
             <div style="background: #131313; padding: 24px; border-radius: 12px 12px 0 0;">
@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
                 We've confirmed your booking for <strong>${organisation}</strong>. Here are the details:
               </p>
               <div style="background: white; border: 1px solid #e6e4dd; border-radius: 8px; padding: 16px 20px; margin: 0 0 20px;">
-                <p style="margin: 0 0 4px; color: #131313; font-weight: 600;">CountyConsent demo — ${organisation}</p>
+                <p style="margin: 0 0 4px; color: #131313; font-weight: 600;">CountyConsent demo, ${organisation}</p>
                 <p style="margin: 0 0 4px; color: #3d3b36;">${formatInviteDate(date)} · ${formatInviteTime(time)}</p>
                 <p style="margin: 0 0 16px; color: #6c6960; font-size: 14px;">Time zone: Europe/London</p>
                 <p style="margin: 0 0 4px; color: #3d3b36; font-weight: 600;">Google Meet joining info</p>
@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
               </p>
               <hr style="border: none; border-top: 1px solid #e6e4dd; margin: 24px 0;" />
               <p style="color: #8e8a80; font-size: 13px; margin: 0;">
-                CountyConsent — GDPR-compliant digital consent for junior golf
+                CountyConsent, GDPR-compliant digital consent for junior golf
               </p>
             </div>
           </div>
@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
       await resend.emails.send({
         from: FROM_EMAIL,
         to: ADMIN_EMAIL,
-        subject: `Demo booked: ${firstName} ${lastName} — ${date} at ${time}`,
+        subject: `Demo booked: ${firstName} ${lastName}, ${date} at ${time}`,
         html: `
           <div style="font-family: -apple-system, sans-serif; max-width: 560px; margin: 0 auto;">
             <h2 style="color: #131313;">New demo booking</h2>
@@ -108,7 +108,7 @@ export async function POST(request: NextRequest) {
               <tr><td style="padding: 8px 0; color: #6c6960; width: 130px;">Name</td><td style="padding: 8px 0; color: #131313; font-weight: 600;">${firstName} ${lastName}</td></tr>
               <tr><td style="padding: 8px 0; color: #6c6960;">Organisation</td><td style="padding: 8px 0; color: #131313; font-weight: 600;">${organisation}</td></tr>
               <tr><td style="padding: 8px 0; color: #6c6960;">Email</td><td style="padding: 8px 0; color: #131313;"><a href="mailto:${email}">${email}</a></td></tr>
-              <tr><td style="padding: 8px 0; color: #6c6960;">Phone</td><td style="padding: 8px 0; color: #131313;">${phone || '—'}</td></tr>
+              <tr><td style="padding: 8px 0; color: #6c6960;">Phone</td><td style="padding: 8px 0; color: #131313;">${phone || 'Not given'}</td></tr>
               <tr><td style="padding: 8px 0; color: #6c6960;">Date</td><td style="padding: 8px 0; color: #131313; font-weight: 600;">${date}</td></tr>
               <tr><td style="padding: 8px 0; color: #6c6960;">Time</td><td style="padding: 8px 0; color: #131313; font-weight: 600;">${time}</td></tr>
             </table>
