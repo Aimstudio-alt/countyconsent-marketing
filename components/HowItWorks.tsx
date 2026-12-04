@@ -9,7 +9,7 @@ const steps = [
     number: '01',
     label: 'Register',
     title: 'Build your register',
-    description: 'Import a membership list or add junior golfers individually — the first thing anyone does, whether you\'re a golf club or a county union.',
+    description: 'Import a membership list or add junior golfers individually, the first thing anyone does, whether you\'re a golf club or a county union.',
     mockup: <AddJuniorsMockup />,
   },
   {
@@ -23,21 +23,21 @@ const steps = [
     number: '03',
     label: 'Send',
     title: 'Send consent requests',
-    description: 'Send to everyone confirmed at once, or chase a single parent individually — whichever the moment calls for.',
+    description: 'Send to everyone confirmed at once, or chase a single parent individually, whichever the moment calls for.',
     mockup: <EmailMockup />,
   },
   {
     number: '04',
     label: 'Consent',
     title: 'Parents complete the form',
-    description: 'Consent, emergency contacts, medical information, GP details and permissions — completed from any device, no printing or chasing paperwork.',
+    description: 'Consent, emergency contacts, medical information, GP details and permissions, completed from any device, no printing or chasing paperwork.',
     mockup: <ConsentFormMockup />,
   },
   {
     number: '05',
     label: 'Record',
     title: 'Everything on the golfer\'s record',
-    description: 'Consent, medical alerts and emergency contacts live on the golfer\'s own record — searchable at any time, with no trip required.',
+    description: 'Consent, medical alerts and emergency contacts live on the golfer\'s own record, searchable at any time, with no trip required.',
     mockup: <StaffViewMockup />,
   },
   {
@@ -63,7 +63,7 @@ export default function HowItWorks() {
             From register to record<br className="hidden md:block" /> in six steps
           </h2>
           <p className="lede max-w-2xl mx-auto">
-            A complete walkthrough of how CountyConsent works — from building your register to keeping every golfer&apos;s record ready, whenever a trip comes up.
+            A complete walkthrough of how CountyConsent works, from building your register to keeping every golfer&apos;s record ready, whenever a trip comes up.
           </p>
         </div>
 
