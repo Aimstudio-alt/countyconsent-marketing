@@ -1,6 +1,6 @@
 # Data Processing Agreement (DPA)
 
-**Last updated:** 15 June 2026
+**Last updated:** 5 December 2026
 
 This Data Processing Agreement ("DPA") forms part of the Terms of Service between **SentinelHQ Ltd** ("Processor", "we") and the customer organisation ("Controller", "you") using the CountyConsent Service. It governs the processing of personal data carried out by us on your behalf.
 
@@ -54,7 +54,7 @@ You authorise us to engage the following subprocessors:
 | Vercel | Application hosting | London (lhr1), with global edge delivery |
 | Resend | Transactional email | United States |
 | Stripe | Payment processing | United States / global |
-| Golf Genius | Roster import for counties that connect it — data flows from Golf Genius to us only, not the reverse | Not disclosed by Golf Genius |
+| Golf Genius | Roster import for counties that connect it (data flows from Golf Genius to us only, not the reverse) | Not disclosed by Golf Genius |
 
 We will inform you of any intended changes to subprocessors and give you the opportunity to object. We remain responsible for our subprocessors' compliance.
 
@@ -76,4 +76,4 @@ This DPA is governed by the same liability provisions, term and governing law as
 
 ## 11. Contact
 
-Data protection contact: **SentinelHQ Ltd — hello@sentinelhq.co.uk**.
+Data protection contact: **SentinelHQ Ltd, hello@sentinelhq.co.uk**.
