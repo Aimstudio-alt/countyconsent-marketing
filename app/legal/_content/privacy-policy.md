@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** 15 June 2026
+**Last updated:** 5 December 2026
 
 This Privacy Policy explains how **SentinelHQ Ltd** ("we", "us", "our") collects, uses and protects personal data when you use the CountyConsent website (countyconsent.co.uk) and application (countyconsent.uk) (together, the "Service").
 
@@ -12,7 +12,7 @@ This policy is written to comply with the UK GDPR, the Data Protection Act 2018,
 
 This policy describes how we handle personal data **of website visitors, club and county administrators, and parents/guardians** who interact with us directly.
 
-**Important — children's data:** Where CountyConsent is used by a golf club or county union to manage junior golfer information and parental consent, that organisation is the **data controller** for the junior golfers' personal data, and SentinelHQ Ltd acts as a **data processor** on their behalf. Our handling of that data is governed by our Data Processing Agreement with each organisation, not by this policy.
+**Important (children's data):** Where CountyConsent is used by a golf club or county union to manage junior golfer information and parental consent, that organisation is the **data controller** for the junior golfers' personal data, and SentinelHQ Ltd acts as a **data processor** on their behalf. Our handling of that data is governed by our Data Processing Agreement with each organisation, not by this policy.
 
 **DBS checks and safeguarding training:** Where an organisation uses CountyConsent to record the DBS checks and safeguarding training of its volunteers, coaches, team managers and welfare officers, that organisation is the **data controller** for those records. It decides why they are kept and the lawful basis for keeping them, and SentinelHQ Ltd acts as its **data processor**. Only the details the organisation types in are kept: never a copy of a DBS certificate, and nothing about what a check contained. Only the organisation's admins can see these records in the Service; SentinelHQ staff can access them for support and maintenance only. If you have questions about your own record, please contact the organisation.
 
@@ -33,7 +33,7 @@ Depending on how you use the Service, we may collect:
 - **Contact data:** information you provide when you email us or fill in a form.
 - **Consent records:** where you are a parent/guardian, the consent responses and contact details you submit in relation to a junior golfer.
 - When a consent form is signed or updated, we record the date, time, IP address and device type, to keep a reliable record of who gave consent.
-- **Billing data:** for paying organisations, subscription and payment information (payments are processed by Stripe — we do not store full card details).
+- **Billing data:** for paying organisations, subscription and payment information (payments are processed by Stripe: we do not store full card details).
 - **Technical data:** IP address, browser type, device information, and usage data collected via cookies and similar technologies (see our Cookie Policy).
 
 ## 4. How we use your data and our lawful basis
@@ -56,7 +56,7 @@ We share data only with:
 - **Subprocessors** who help us run the Service, under contract: Supabase (database/hosting), Vercel (application hosting), Resend (email delivery), Stripe (payments).
 - **Authorities or third parties** where required by law or to protect safeguarding interests.
 
-Where a county connects its own **Golf Genius** account, we retrieve that county's event roster — junior golfer name, date of birth, email address (usually a parent/guardian's), and home club — to help populate golfer and consent records for a trip. We do not send golfer data to Golf Genius; the connection is used to import roster data only, using the county's own Golf Genius API credentials.
+Where a county connects its own **Golf Genius** account, we retrieve that county's event roster (junior golfer name, date of birth, email address (usually a parent/guardian's), and home club) to help populate golfer and consent records for a trip. We do not send golfer data to Golf Genius; the connection is used to import roster data only, using the county's own Golf Genius API credentials.
 
 We do **not** sell your personal data. Some subprocessors may process data outside the UK; where they do, we ensure appropriate safeguards (such as UK International Data Transfer Agreements or adequacy decisions) are in place.
 
