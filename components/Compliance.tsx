@@ -2,7 +2,7 @@ import AnimatedShield from './graphics/AnimatedShield'
 import AuditMockup from './AuditMockup'
 
 const points = [
-  { text: 'Built around England Golf and SafeGolf safeguarding requirements' },
+  { text: 'Built around good safeguarding practice for junior golf' },
   { text: 'UK GDPR compliant for special category data' },
   { text: 'Full audit exports for ICO requests' },
   { text: 'Subject Access Request support built in' },

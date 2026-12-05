@@ -7,6 +7,7 @@ import Problem from '@/components/Problem'
 import HowItWorks from '@/components/HowItWorks'
 import DemoSection from '@/components/DemoSection'
 import Features from '@/components/Features'
+import VolunteerChecks from '@/components/VolunteerChecks'
 import Compliance from '@/components/Compliance'
 import Pricing from '@/components/Pricing'
 import FAQ from '@/components/FAQ'
@@ -26,6 +27,7 @@ export default function Home() {
         <HowItWorks />
         <DemoSection />
         <Features />
+        <VolunteerChecks />
         <Compliance />
         <Pricing />
         <FAQ />

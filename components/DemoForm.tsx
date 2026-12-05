@@ -60,7 +60,7 @@ export default function DemoForm() {
               {[
                 'A personalised walkthrough of the platform',
                 'How it maps to your current safeguarding workflow',
-                'What a SafeGolf-compliant setup looks like',
+                'What a good safeguarding setup looks like',
                 'Pricing and getting started',
               ].map((item) => (
                 <li key={item} className="flex items-center gap-3 text-body">
