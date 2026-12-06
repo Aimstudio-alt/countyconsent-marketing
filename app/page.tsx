@@ -14,10 +14,17 @@ import FAQ from '@/components/FAQ'
 // import Testimonial from '@/components/Testimonial'
 import BookDemo from '@/components/BookDemo'
 import Footer from '@/components/Footer'
+import { faqJsonLd } from '@/lib/faqs'
 
 export default function Home() {
   return (
     <>
+      {/* FAQPage structured data, from the same array as the visible FAQ.
+          Homepage only: /pricing shows the same FAQ without repeating it. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd()).replace(/</g, '\\u003c') }}
+      />
       <Nav />
       <main>
         <Hero />
