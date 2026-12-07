@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
               </p>
               <hr style="border: none; border-top: 1px solid #e6e4dd; margin: 24px 0;" />
               <p style="color: #8e8a80; font-size: 13px; margin: 0;">
-                CountyConsent, GDPR-compliant digital consent for junior golf
+                CountyConsent, digital consent for junior golf
               </p>
             </div>
           </div>

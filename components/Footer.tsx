@@ -16,7 +16,7 @@ export default function Footer() {
               <Brand size={36} />
             </div>
             <p className="text-sm leading-relaxed mb-5 text-muted max-w-sm">
-              Junior Golf Safeguarding, Done Right. A GDPR-compliant digital consent system built specifically for golf clubs and county unions.
+              Junior Golf Safeguarding, Done Right. A digital consent system built specifically for golf clubs and county unions.
             </p>
             <Link href="/#demo" className="btn btn-primary">
               Request a demo
@@ -39,7 +39,7 @@ export default function Footer() {
           <div>
             <h4 className="eyebrow mb-5">Compliance</h4>
             <ul className="space-y-3">
-              {['UK GDPR compliant','ICO-ready audit exports','UK and EU data storage'].map((item) => (
+              {['ICO-ready audit exports','Data stored in the EU (Ireland)'].map((item) => (
                 <li key={item} className="flex items-center gap-2 text-sm text-body">
                   <svg className="w-3.5 h-3.5 flex-shrink-0 text-ink" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
@@ -89,7 +89,7 @@ export default function Footer() {
             ))}
           </nav>
           <p className="text-xs text-muted">
-            UK GDPR · ICO registered · Data stored in the UK and EU
+            ICO registered · Data stored in the EU (Ireland)
           </p>
         </div>
       </div>

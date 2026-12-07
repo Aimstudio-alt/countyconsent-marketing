@@ -37,8 +37,8 @@ const features = [
         <path d="M12 14.5v2" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
       </svg>
     ),
-    title: 'GDPR compliant',
-    description: 'UK and EU data storage, ICO-ready reporting, and full special category data handling, built to the standard from day one.',
+    title: 'Data protection',
+    description: 'Data stored in the EU (Ireland), ICO-ready reporting, and full special category data handling, built to the standard from day one.',
   },
   {
     icon: (

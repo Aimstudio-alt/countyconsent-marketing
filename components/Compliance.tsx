@@ -3,7 +3,6 @@ import AuditMockup from './AuditMockup'
 
 const points = [
   { text: 'Built around good safeguarding practice for junior golf' },
-  { text: 'UK GDPR compliant for special category data' },
   { text: 'Full audit exports for ICO requests' },
   { text: 'Subject Access Request support built in' },
   { text: 'Respond to any data request within the one-month legal requirement' },
