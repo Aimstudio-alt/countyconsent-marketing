@@ -1,11 +1,19 @@
 import AnimatedShield from './graphics/AnimatedShield'
 import AuditMockup from './AuditMockup'
 
-const points = [
+// The ICO's right of access guidance: a subject access request must be
+// answered within one month (UK GDPR Article 12(3)).
+export const ICO_RIGHT_OF_ACCESS_URL =
+  'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/right-of-access/'
+
+const points: { text: string; source?: { href: string; label: string } }[] = [
   { text: 'Built around good safeguarding practice for junior golf' },
   { text: 'Full audit exports for ICO requests' },
   { text: 'Subject Access Request support built in' },
-  { text: 'Respond to any data request within the one-month legal requirement' },
+  {
+    text: 'Respond to any data request within the one-month legal requirement',
+    source: { href: ICO_RIGHT_OF_ACCESS_URL, label: 'Source: ICO, Right of access' },
+  },
 ]
 
 export default function Compliance() {
@@ -46,7 +54,22 @@ export default function Compliance() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                       </svg>
                     </div>
-                    <span className="text-body font-medium text-[15px]">{p.text}</span>
+                    <span className="text-body font-medium text-[15px]">
+                      {p.text}
+                      {p.source && (
+                        <>
+                          {' '}
+                          <a
+                            href={p.source.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="whitespace-nowrap text-[13px] font-normal text-muted underline underline-offset-2 hover:text-ink"
+                          >
+                            ({p.source.label})
+                          </a>
+                        </>
+                      )}
+                    </span>
                   </li>
                 ))}
               </ul>
