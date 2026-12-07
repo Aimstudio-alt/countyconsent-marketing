@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** 5 December 2026
+**Last updated:** 7 December 2026
 
 This Privacy Policy explains how **SentinelHQ Ltd** ("we", "us", "our") collects, uses and protects personal data when you use the CountyConsent website (countyconsent.co.uk) and application (countyconsent.uk) (together, the "Service").
 
@@ -53,12 +53,12 @@ Depending on how you use the Service, we may collect:
 
 We share data only with:
 
-- **Subprocessors** who help us run the Service, under contract: Supabase (database/hosting), Vercel (application hosting), Resend (email delivery), Stripe (payments).
+- **Subprocessors** who help us run the Service, under contract: Supabase (database/hosting), Vercel (application hosting), Resend (email delivery), Stripe (payments), Anthropic (in-app help assistant for staff questions only, with no access to golfer records; United States).
 - **Authorities or third parties** where required by law or to protect safeguarding interests.
 
 Where a county connects its own **Golf Genius** account, we retrieve that county's event roster (junior golfer name, date of birth, email address (usually a parent/guardian's), and home club) to help populate golfer and consent records for a trip. We do not send golfer data to Golf Genius; the connection is used to import roster data only, using the county's own Golf Genius API credentials.
 
-We do **not** sell your personal data. Some subprocessors may process data outside the UK; where they do, we ensure appropriate safeguards (such as UK International Data Transfer Agreements or adequacy decisions) are in place.
+We do **not** sell your personal data. Some subprocessors may process data outside the UK; where they do, we ensure appropriate safeguards (such as UK International Data Transfer Agreements or adequacy decisions) are in place. Transfers to Anthropic are covered by Anthropic's Data Processing Addendum, including the UK International Data Transfer Addendum.
 
 ## 6. How long we keep data
 

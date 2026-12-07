@@ -1,6 +1,6 @@
 # Data Processing Agreement (DPA)
 
-**Last updated:** 5 December 2026
+**Last updated:** 7 December 2026
 
 This Data Processing Agreement ("DPA") forms part of the Terms of Service between **SentinelHQ Ltd** ("Processor", "we") and the customer organisation ("Controller", "you") using the CountyConsent Service. It governs the processing of personal data carried out by us on your behalf.
 
@@ -54,13 +54,14 @@ You authorise us to engage the following subprocessors:
 | Vercel | Application hosting | London (lhr1), with global edge delivery |
 | Resend | Transactional email | United States |
 | Stripe | Payment processing | United States / global |
+| Anthropic | In-app help assistant (staff questions only; no access to golfer records) | United States |
 | Golf Genius | Roster import for counties that connect it (data flows from Golf Genius to us only, not the reverse) | Not disclosed by Golf Genius |
 
 We will inform you of any intended changes to subprocessors and give you the opportunity to object. We remain responsible for our subprocessors' compliance.
 
 ## 7. International transfers
 
-Where personal data is transferred outside the UK, we will ensure an appropriate safeguard is in place (UK adequacy regulations or the UK International Data Transfer Agreement / Addendum to the EU SCCs).
+Where personal data is transferred outside the UK, we will ensure an appropriate safeguard is in place (UK adequacy regulations or the UK International Data Transfer Agreement / Addendum to the EU SCCs). Transfers to Anthropic are covered by Anthropic's Data Processing Addendum, including the UK International Data Transfer Addendum.
 
 ## 8. Security
 
