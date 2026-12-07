@@ -3,7 +3,7 @@
 // copy follows the content rules.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
 
 import { faqs, faqJsonLd } from '../lib/faqs.ts'
 
@@ -49,4 +49,25 @@ test('answers are server-rendered, not hidden behind client-side state', () => {
   const home = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8')
   assert.match(home, /application\/ld\+json/)
   assert.match(home, /faqJsonLd\(\)/)
+})
+
+test('hosting wording: Data stored in the EU (Ireland); no "UK and EU", no "GDPR compliant"', () => {
+  const root = new URL('../', import.meta.url)
+  const hits: string[] = []
+  const walk = (rel: string) => {
+    for (const name of readdirSync(new URL(rel, root))) {
+      const p = `${rel}${name}`
+      if (statSync(new URL(p, root)).isDirectory()) walk(`${p}/`)
+      else if (/\.(tsx?|md)$/.test(name)) {
+        const src = readFileSync(new URL(p, root), 'utf8')
+        if (/UK and EU|UK & EU|stored in the UK|GDPR[- ]?compliant|lhr1/i.test(src)) hits.push(p)
+      }
+    }
+  }
+  for (const dir of ['app/', 'components/', 'lib/']) walk(dir)
+  assert.deepEqual(hits, [])
+  assert.ok(faqs.some((f) => f.a.startsWith('Your data is stored in the EU (Ireland).')))
+  const dpa = readFileSync(new URL('app/legal/_content/data-processing-agreement.md', root), 'utf8')
+  assert.match(dpa, /\| Vercel \| Application hosting \| Ireland \(Dublin, dub1\), with global edge delivery \|/)
+  assert.deepEqual(JSON.parse(readFileSync(new URL('vercel.json', root), 'utf8')).regions, ['dub1'])
 })

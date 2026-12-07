@@ -11,7 +11,7 @@ const clubFeatures = [
   'GDPR & ICO-ready reporting',
   'Role-based access control',
   'Unlimited staff users',
-  'UK and EU data storage',
+  'Data stored in the EU (Ireland)',
   'Email & phone support',
 ]
 

@@ -391,7 +391,7 @@ function SignupForm() {
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {['UK GDPR compliant', 'UK and EU data storage', 'Cancel anytime'].map(item => (
+            {['Data stored in the EU (Ireland)', 'Cancel anytime'].map(item => (
               <div key={item} className="flex items-center gap-1.5 text-xs text-muted">
                 <svg
                   className="w-3.5 h-3.5 flex-shrink-0 text-ink"

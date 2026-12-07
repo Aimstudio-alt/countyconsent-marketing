@@ -51,7 +51,7 @@ You authorise us to engage the following subprocessors:
 | Subprocessor | Purpose | Location |
 |---|---|---|
 | Supabase | Database and hosting | Ireland (eu-west-1) |
-| Vercel | Application hosting | London (lhr1), with global edge delivery |
+| Vercel | Application hosting | Ireland (Dublin, dub1), with global edge delivery |
 | Resend | Transactional email | United States |
 | Stripe | Payment processing | United States / global |
 | Anthropic | In-app help assistant (staff questions only; no access to golfer records) | United States |

@@ -18,7 +18,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Where is our data stored?',
-    a: 'Your data is stored in the UK and EU. A small number of service providers, such as our email and payment providers, are based in the US. Any transfer is covered by UK-approved safeguards such as the International Data Transfer Agreement or Standard Contractual Clauses. Your data handling is built to support UK GDPR compliance.',
+    a: 'Your data is stored in the EU (Ireland). A small number of service providers, such as our email and payment providers, are based in the US. Any transfer is covered by UK-approved safeguards such as the International Data Transfer Agreement or Standard Contractual Clauses. Your data handling is built to support UK GDPR compliance.',
   },
   {
     q: 'Do you store DBS certificates?',
@@ -70,7 +70,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'How do you look after children\'s data?',
-    a: 'Your club or county stays in control of its juniors\' data, and we handle it on your behalf under a Data Processing Agreement. It is stored in the UK and EU and protected by encryption in transit, access controls and row-level security. Key actions, such as sending requests, signing forms and exporting records, go into an audit log that cannot be changed or deleted. SentinelHQ Limited is registered with the ICO (ZC175485).',
+    a: 'Your club or county stays in control of its juniors\' data, and we handle it on your behalf under a Data Processing Agreement. It is stored in the EU (Ireland) and protected by encryption in transit, access controls and row-level security. Key actions, such as sending requests, signing forms and exporting records, go into an audit log that cannot be changed or deleted. SentinelHQ Limited is registered with the ICO (ZC175485).',
   },
   {
     q: 'What happens when a junior turns 18?',
