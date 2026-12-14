@@ -74,7 +74,7 @@ export default function DemoForm() {
           </div>
 
           <div className="card p-5 sm:p-8 min-w-0">
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form method="post" onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="firstName" className="label">
