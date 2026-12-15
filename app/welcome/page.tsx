@@ -94,8 +94,8 @@ export default async function WelcomePage({
 
         <p className="text-sm text-muted break-words">
           Questions? Email us at{' '}
-          <a href="mailto:hello@countyconsent.co.uk" className="link underline">
-            hello@countyconsent.co.uk
+          <a href="mailto:hello@sentinelhq.co.uk" className="link underline">
+            hello@sentinelhq.co.uk
           </a>
         </p>
       </div>
