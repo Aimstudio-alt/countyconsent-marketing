@@ -161,6 +161,7 @@ function SignupForm() {
           </div>
 
           <form
+            method="post"
             onSubmit={handleSubmit}
             className="card rounded-2xl p-5 sm:p-8 space-y-5"
           >
